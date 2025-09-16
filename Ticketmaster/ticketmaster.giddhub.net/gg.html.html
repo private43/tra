@@ -1,0 +1,549 @@
+<html><head><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>.av-extension{--dark-blue-background: #183360;--active-blue-font-color: #183360;--modal-header-darkblue-background: #05153f;--grey-font-color: #93a0b5;--background-color: #f1f4f8;--foreground-color: #ffffff;--tertiary-color: #05153f;--primary-font-color: #183360;--green-font-color: #04d289;--red-font-color: #ff3b30;--purple-font-color: #6726ff;--orange-color: #ff8f11;--default-font-size: 18px;--modal-header-background: #f2f2f2;--hover-orange-color: #d97a0e}.av-extension h1{font-family:'Segoe UI Bold';font-size:50px;font-weight:700;line-height:66.5px}.av-extension h2{font-size:30px;padding:0px;margin:5px 0px;margin-top:0px}.av-extension h3{font-size:20px;font-weight:normal;white-space:pre-line}.av-extension p{padding:0px;margin:5px 0px}.av-extension a{text-decoration:none}.av-extension .flex{display:flex}.av-extension .grid{display:grid}.av-extension .fwrap{flex-wrap:wrap}.av-extension .ait{align-items:top}.av-extension .aic{align-items:center}.av-extension .jcl{justify-content:left}.av-extension .jcc{justify-content:center}.av-extension .jcr{justify-content:right}.av-extension .tac{text-align:center}.av-extension .w100{width:100%}.av-extension .sb{font-weight:600}.av-extension .borderButtonColor{color:var(--orange-color);border:3px solid var(--orange-color)}.av-extension .paddinglr{padding:100px 50px}.av-extension .redColor{color:var(--red-font-color);fill:var(--red-font-color)}.av-extension .greenColor{color:var(--green-font-color);fill:var(--green-font-color)}.av-extension .purpleColor{color:var(--purple-font-color)}.av-extension .orangeColor{color:var(--orange-color)}.av-extension .content{color:var(--primary-font-color);margin:auto;max-width:85%;padding-top:30px;padding-bottom:20px}.av-extension .sectionContent{margin-top:80px;margin-bottom:40px;font-size:22px;color:var(--primary-font-color)}.av-extension .btnAction{min-width:170px;padding:10px 25px;color:var(--orange-color);border:2.5px solid var(--orange-color);border-radius:39px;font-weight:600;background-color:transparent}.av-extension .btnAction:hover{background-color:var(--orange-color);color:white}.av-extension .btnDwm{background:linear-gradient(#fff, #fff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent;color:#7644ff}.av-extension .btnDwm:hover{background:linear-gradient(to right, #8526ff, #2a26ff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent}.av-extension .btnBuy{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--tertiary-color);border:none;cursor:pointer}.av-extension .btnBuy:hover{background-color:#0f3cb0}.av-extension .btnBuy:active{background-color:#0f3391}.av-extension .btnBuyOrange{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--orange-color);border:none;cursor:pointer}.av-extension .btnBuyOrange:hover{background-color:#ffa846}.av-extension .btnBuyOrange:active{background-color:#d97a0e}.av-extension .sectionTitle{font-weight:bold;font-size:20px;margin-bottom:25px}.av-extension .sectionTitle img{margin-left:5px;margin-right:13px}.av-extension .fullHeadContent{height:400px;background:var(--tertiary-color);box-shadow:-3px 0px 3px rgba(0,0,0,0.1);border-radius:0px 0px 22px 22px;color:var(--foreground-color)}.av-extension .fullHeadContent img{width:442px}.av-extension .fullHeadContent p{margin:10px}.av-extension .spinner{width:120px;height:120px}@media screen and (min-width: 1500px){.av-extension .content{max-width:70%}}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style><style>.checkboxContainer{display:block;position:relative;padding-left:35px;margin-bottom:12px;user-select:none}.checkboxContainer input{position:absolute;opacity:0;height:0;width:0}.checkboxContainer .checkmark{position:absolute;top:0;left:0;height:18px;width:18px;border:1px solid #cad0dd;border-radius:100%}.checkboxContainer .checkmark.greenColor{border:2.5px solid #cad0dd;border-radius:8px}.checkboxContainer:hover input ~ .checkmark{background-color:#cad0dd}.checkboxContainer input:checked ~ .checkmark{background-color:var(--primary-font-color)}.checkboxContainer input:checked ~ .purpleColor{background-color:var(--purple-font-color)}.checkboxContainer input:checked ~ .greenColor{background-color:var(--green-font-color);border:2px solid var(--green-font-color);border-radius:8px}.checkmark:after{content:'';position:absolute;display:none}.checkboxContainer input:checked ~ .checkmark:after{display:block}.checkboxContainer .checkmark:after{left:6px;top:3px;width:3px;height:7px;border:solid white;border-width:0 3px 3px 0;transform:rotate(45deg)}.checkboxContainer .uncheckAll:after{left:7.5px;top:4px;width:0px;height:9px;border-width:0 3px 0 0;transform:rotate(90deg)}.sectionSelectRadio{display:none}.sectionSelectRadio+label{padding:7px 2px;font-size:20px;font-weight:700;margin-right:50px;color:var(--primary-font-color);border:0px;background-color:transparent}.sectionSelectRadio:checked+label{border-bottom:4px solid var(--purple-font-color)}
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>.av-extension{--dark-blue-background: #183360;--active-blue-font-color: #183360;--modal-header-darkblue-background: #05153f;--grey-font-color: #93a0b5;--background-color: #f1f4f8;--foreground-color: #ffffff;--tertiary-color: #05153f;--primary-font-color: #183360;--green-font-color: #04d289;--red-font-color: #ff3b30;--purple-font-color: #6726ff;--orange-color: #ff8f11;--default-font-size: 18px;--modal-header-background: #f2f2f2;--hover-orange-color: #d97a0e}.av-extension h1{font-family:'Segoe UI Bold';font-size:50px;font-weight:700;line-height:66.5px}.av-extension h2{font-size:30px;padding:0px;margin:5px 0px;margin-top:0px}.av-extension h3{font-size:20px;font-weight:normal;white-space:pre-line}.av-extension p{padding:0px;margin:5px 0px}.av-extension a{text-decoration:none}.av-extension .flex{display:flex}.av-extension .grid{display:grid}.av-extension .fwrap{flex-wrap:wrap}.av-extension .ait{align-items:top}.av-extension .aic{align-items:center}.av-extension .jcl{justify-content:left}.av-extension .jcc{justify-content:center}.av-extension .jcr{justify-content:right}.av-extension .tac{text-align:center}.av-extension .w100{width:100%}.av-extension .sb{font-weight:600}.av-extension .borderButtonColor{color:var(--orange-color);border:3px solid var(--orange-color)}.av-extension .paddinglr{padding:100px 50px}.av-extension .redColor{color:var(--red-font-color);fill:var(--red-font-color)}.av-extension .greenColor{color:var(--green-font-color);fill:var(--green-font-color)}.av-extension .purpleColor{color:var(--purple-font-color)}.av-extension .orangeColor{color:var(--orange-color)}.av-extension .content{color:var(--primary-font-color);margin:auto;max-width:85%;padding-top:30px;padding-bottom:20px}.av-extension .sectionContent{margin-top:80px;margin-bottom:40px;font-size:22px;color:var(--primary-font-color)}.av-extension .btnAction{min-width:170px;padding:10px 25px;color:var(--orange-color);border:2.5px solid var(--orange-color);border-radius:39px;font-weight:600;background-color:transparent}.av-extension .btnAction:hover{background-color:var(--orange-color);color:white}.av-extension .btnDwm{background:linear-gradient(#fff, #fff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent;color:#7644ff}.av-extension .btnDwm:hover{background:linear-gradient(to right, #8526ff, #2a26ff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent}.av-extension .btnBuy{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--tertiary-color);border:none;cursor:pointer}.av-extension .btnBuy:hover{background-color:#0f3cb0}.av-extension .btnBuy:active{background-color:#0f3391}.av-extension .btnBuyOrange{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--orange-color);border:none;cursor:pointer}.av-extension .btnBuyOrange:hover{background-color:#ffa846}.av-extension .btnBuyOrange:active{background-color:#d97a0e}.av-extension .sectionTitle{font-weight:bold;font-size:20px;margin-bottom:25px}.av-extension .sectionTitle img{margin-left:5px;margin-right:13px}.av-extension .fullHeadContent{height:400px;background:var(--tertiary-color);box-shadow:-3px 0px 3px rgba(0,0,0,0.1);border-radius:0px 0px 22px 22px;color:var(--foreground-color)}.av-extension .fullHeadContent img{width:442px}.av-extension .fullHeadContent p{margin:10px}.av-extension .spinner{width:120px;height:120px}@media screen and (min-width: 1500px){.av-extension .content{max-width:70%}}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style><style>.checkboxContainer{display:block;position:relative;padding-left:35px;margin-bottom:12px;user-select:none}.checkboxContainer input{position:absolute;opacity:0;height:0;width:0}.checkboxContainer .checkmark{position:absolute;top:0;left:0;height:18px;width:18px;border:1px solid #cad0dd;border-radius:100%}.checkboxContainer .checkmark.greenColor{border:2.5px solid #cad0dd;border-radius:8px}.checkboxContainer:hover input ~ .checkmark{background-color:#cad0dd}.checkboxContainer input:checked ~ .checkmark{background-color:var(--primary-font-color)}.checkboxContainer input:checked ~ .purpleColor{background-color:var(--purple-font-color)}.checkboxContainer input:checked ~ .greenColor{background-color:var(--green-font-color);border:2px solid var(--green-font-color);border-radius:8px}.checkmark:after{content:'';position:absolute;display:none}.checkboxContainer input:checked ~ .checkmark:after{display:block}.checkboxContainer .checkmark:after{left:6px;top:3px;width:3px;height:7px;border:solid white;border-width:0 3px 3px 0;transform:rotate(45deg)}.checkboxContainer .uncheckAll:after{left:7.5px;top:4px;width:0px;height:9px;border-width:0 3px 0 0;transform:rotate(90deg)}.sectionSelectRadio{display:none}.sectionSelectRadio+label{padding:7px 2px;font-size:20px;font-weight:700;margin-right:50px;color:var(--primary-font-color);border:0px;background-color:transparent}.sectionSelectRadio:checked+label{border-bottom:4px solid var(--purple-font-color)}
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>.av-extension{--dark-blue-background: #183360;--active-blue-font-color: #183360;--modal-header-darkblue-background: #05153f;--grey-font-color: #93a0b5;--background-color: #f1f4f8;--foreground-color: #ffffff;--tertiary-color: #05153f;--primary-font-color: #183360;--green-font-color: #04d289;--red-font-color: #ff3b30;--purple-font-color: #6726ff;--orange-color: #ff8f11;--default-font-size: 18px;--modal-header-background: #f2f2f2;--hover-orange-color: #d97a0e}.av-extension h1{font-family:'Segoe UI Bold';font-size:50px;font-weight:700;line-height:66.5px}.av-extension h2{font-size:30px;padding:0px;margin:5px 0px;margin-top:0px}.av-extension h3{font-size:20px;font-weight:normal;white-space:pre-line}.av-extension p{padding:0px;margin:5px 0px}.av-extension a{text-decoration:none}.av-extension .flex{display:flex}.av-extension .grid{display:grid}.av-extension .fwrap{flex-wrap:wrap}.av-extension .ait{align-items:top}.av-extension .aic{align-items:center}.av-extension .jcl{justify-content:left}.av-extension .jcc{justify-content:center}.av-extension .jcr{justify-content:right}.av-extension .tac{text-align:center}.av-extension .w100{width:100%}.av-extension .sb{font-weight:600}.av-extension .borderButtonColor{color:var(--orange-color);border:3px solid var(--orange-color)}.av-extension .paddinglr{padding:100px 50px}.av-extension .redColor{color:var(--red-font-color);fill:var(--red-font-color)}.av-extension .greenColor{color:var(--green-font-color);fill:var(--green-font-color)}.av-extension .purpleColor{color:var(--purple-font-color)}.av-extension .orangeColor{color:var(--orange-color)}.av-extension .content{color:var(--primary-font-color);margin:auto;max-width:85%;padding-top:30px;padding-bottom:20px}.av-extension .sectionContent{margin-top:80px;margin-bottom:40px;font-size:22px;color:var(--primary-font-color)}.av-extension .btnAction{min-width:170px;padding:10px 25px;color:var(--orange-color);border:2.5px solid var(--orange-color);border-radius:39px;font-weight:600;background-color:transparent}.av-extension .btnAction:hover{background-color:var(--orange-color);color:white}.av-extension .btnDwm{background:linear-gradient(#fff, #fff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent;color:#7644ff}.av-extension .btnDwm:hover{background:linear-gradient(to right, #8526ff, #2a26ff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent}.av-extension .btnBuy{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--tertiary-color);border:none;cursor:pointer}.av-extension .btnBuy:hover{background-color:#0f3cb0}.av-extension .btnBuy:active{background-color:#0f3391}.av-extension .btnBuyOrange{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--orange-color);border:none;cursor:pointer}.av-extension .btnBuyOrange:hover{background-color:#ffa846}.av-extension .btnBuyOrange:active{background-color:#d97a0e}.av-extension .sectionTitle{font-weight:bold;font-size:20px;margin-bottom:25px}.av-extension .sectionTitle img{margin-left:5px;margin-right:13px}.av-extension .fullHeadContent{height:400px;background:var(--tertiary-color);box-shadow:-3px 0px 3px rgba(0,0,0,0.1);border-radius:0px 0px 22px 22px;color:var(--foreground-color)}.av-extension .fullHeadContent img{width:442px}.av-extension .fullHeadContent p{margin:10px}.av-extension .spinner{width:120px;height:120px}@media screen and (min-width: 1500px){.av-extension .content{max-width:70%}}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style><style>.checkboxContainer{display:block;position:relative;padding-left:35px;margin-bottom:12px;user-select:none}.checkboxContainer input{position:absolute;opacity:0;height:0;width:0}.checkboxContainer .checkmark{position:absolute;top:0;left:0;height:18px;width:18px;border:1px solid #cad0dd;border-radius:100%}.checkboxContainer .checkmark.greenColor{border:2.5px solid #cad0dd;border-radius:8px}.checkboxContainer:hover input ~ .checkmark{background-color:#cad0dd}.checkboxContainer input:checked ~ .checkmark{background-color:var(--primary-font-color)}.checkboxContainer input:checked ~ .purpleColor{background-color:var(--purple-font-color)}.checkboxContainer input:checked ~ .greenColor{background-color:var(--green-font-color);border:2px solid var(--green-font-color);border-radius:8px}.checkmark:after{content:'';position:absolute;display:none}.checkboxContainer input:checked ~ .checkmark:after{display:block}.checkboxContainer .checkmark:after{left:6px;top:3px;width:3px;height:7px;border:solid white;border-width:0 3px 3px 0;transform:rotate(45deg)}.checkboxContainer .uncheckAll:after{left:7.5px;top:4px;width:0px;height:9px;border-width:0 3px 0 0;transform:rotate(90deg)}.sectionSelectRadio{display:none}.sectionSelectRadio+label{padding:7px 2px;font-size:20px;font-weight:700;margin-right:50px;color:var(--primary-font-color);border:0px;background-color:transparent}.sectionSelectRadio:checked+label{border-bottom:4px solid var(--purple-font-color)}
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>.av-extension{--dark-blue-background: #183360;--active-blue-font-color: #183360;--modal-header-darkblue-background: #05153f;--grey-font-color: #93a0b5;--background-color: #f1f4f8;--foreground-color: #ffffff;--tertiary-color: #05153f;--primary-font-color: #183360;--green-font-color: #04d289;--red-font-color: #ff3b30;--purple-font-color: #6726ff;--orange-color: #ff8f11;--default-font-size: 18px;--modal-header-background: #f2f2f2;--hover-orange-color: #d97a0e}.av-extension h1{font-family:'Segoe UI Bold';font-size:50px;font-weight:700;line-height:66.5px}.av-extension h2{font-size:30px;padding:0px;margin:5px 0px;margin-top:0px}.av-extension h3{font-size:20px;font-weight:normal;white-space:pre-line}.av-extension p{padding:0px;margin:5px 0px}.av-extension a{text-decoration:none}.av-extension .flex{display:flex}.av-extension .grid{display:grid}.av-extension .fwrap{flex-wrap:wrap}.av-extension .ait{align-items:top}.av-extension .aic{align-items:center}.av-extension .jcl{justify-content:left}.av-extension .jcc{justify-content:center}.av-extension .jcr{justify-content:right}.av-extension .tac{text-align:center}.av-extension .w100{width:100%}.av-extension .sb{font-weight:600}.av-extension .borderButtonColor{color:var(--orange-color);border:3px solid var(--orange-color)}.av-extension .paddinglr{padding:100px 50px}.av-extension .redColor{color:var(--red-font-color);fill:var(--red-font-color)}.av-extension .greenColor{color:var(--green-font-color);fill:var(--green-font-color)}.av-extension .purpleColor{color:var(--purple-font-color)}.av-extension .orangeColor{color:var(--orange-color)}.av-extension .content{color:var(--primary-font-color);margin:auto;max-width:85%;padding-top:30px;padding-bottom:20px}.av-extension .sectionContent{margin-top:80px;margin-bottom:40px;font-size:22px;color:var(--primary-font-color)}.av-extension .btnAction{min-width:170px;padding:10px 25px;color:var(--orange-color);border:2.5px solid var(--orange-color);border-radius:39px;font-weight:600;background-color:transparent}.av-extension .btnAction:hover{background-color:var(--orange-color);color:white}.av-extension .btnDwm{background:linear-gradient(#fff, #fff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent;color:#7644ff}.av-extension .btnDwm:hover{background:linear-gradient(to right, #8526ff, #2a26ff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent}.av-extension .btnBuy{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--tertiary-color);border:none;cursor:pointer}.av-extension .btnBuy:hover{background-color:#0f3cb0}.av-extension .btnBuy:active{background-color:#0f3391}.av-extension .btnBuyOrange{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--orange-color);border:none;cursor:pointer}.av-extension .btnBuyOrange:hover{background-color:#ffa846}.av-extension .btnBuyOrange:active{background-color:#d97a0e}.av-extension .sectionTitle{font-weight:bold;font-size:20px;margin-bottom:25px}.av-extension .sectionTitle img{margin-left:5px;margin-right:13px}.av-extension .fullHeadContent{height:400px;background:var(--tertiary-color);box-shadow:-3px 0px 3px rgba(0,0,0,0.1);border-radius:0px 0px 22px 22px;color:var(--foreground-color)}.av-extension .fullHeadContent img{width:442px}.av-extension .fullHeadContent p{margin:10px}.av-extension .spinner{width:120px;height:120px}@media screen and (min-width: 1500px){.av-extension .content{max-width:70%}}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style><style>.checkboxContainer{display:block;position:relative;padding-left:35px;margin-bottom:12px;user-select:none}.checkboxContainer input{position:absolute;opacity:0;height:0;width:0}.checkboxContainer .checkmark{position:absolute;top:0;left:0;height:18px;width:18px;border:1px solid #cad0dd;border-radius:100%}.checkboxContainer .checkmark.greenColor{border:2.5px solid #cad0dd;border-radius:8px}.checkboxContainer:hover input ~ .checkmark{background-color:#cad0dd}.checkboxContainer input:checked ~ .checkmark{background-color:var(--primary-font-color)}.checkboxContainer input:checked ~ .purpleColor{background-color:var(--purple-font-color)}.checkboxContainer input:checked ~ .greenColor{background-color:var(--green-font-color);border:2px solid var(--green-font-color);border-radius:8px}.checkmark:after{content:'';position:absolute;display:none}.checkboxContainer input:checked ~ .checkmark:after{display:block}.checkboxContainer .checkmark:after{left:6px;top:3px;width:3px;height:7px;border:solid white;border-width:0 3px 3px 0;transform:rotate(45deg)}.checkboxContainer .uncheckAll:after{left:7.5px;top:4px;width:0px;height:9px;border-width:0 3px 0 0;transform:rotate(90deg)}.sectionSelectRadio{display:none}.sectionSelectRadio+label{padding:7px 2px;font-size:20px;font-weight:700;margin-right:50px;color:var(--primary-font-color);border:0px;background-color:transparent}.sectionSelectRadio:checked+label{border-bottom:4px solid var(--purple-font-color)}
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>
+    @font-face {
+      font-family: 'SegoeUI_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui.woff);
+    }
+
+    @font-face {
+      font-family: 'SegoeUI_bold_online_security'; 
+      src: url(chrome-extension://llbcnfanfmjhpedaedhbcnpgeepdnnok/segoe-ui-bold.woff);
+    }
+</style><style>.av-extension{--dark-blue-background: #183360;--active-blue-font-color: #183360;--modal-header-darkblue-background: #05153f;--grey-font-color: #93a0b5;--background-color: #f1f4f8;--foreground-color: #ffffff;--tertiary-color: #05153f;--primary-font-color: #183360;--green-font-color: #04d289;--red-font-color: #ff3b30;--purple-font-color: #6726ff;--orange-color: #ff8f11;--default-font-size: 18px;--modal-header-background: #f2f2f2;--hover-orange-color: #d97a0e}.av-extension h1{font-family:'Segoe UI Bold';font-size:50px;font-weight:700;line-height:66.5px}.av-extension h2{font-size:30px;padding:0px;margin:5px 0px;margin-top:0px}.av-extension h3{font-size:20px;font-weight:normal;white-space:pre-line}.av-extension p{padding:0px;margin:5px 0px}.av-extension a{text-decoration:none}.av-extension .flex{display:flex}.av-extension .grid{display:grid}.av-extension .fwrap{flex-wrap:wrap}.av-extension .ait{align-items:top}.av-extension .aic{align-items:center}.av-extension .jcl{justify-content:left}.av-extension .jcc{justify-content:center}.av-extension .jcr{justify-content:right}.av-extension .tac{text-align:center}.av-extension .w100{width:100%}.av-extension .sb{font-weight:600}.av-extension .borderButtonColor{color:var(--orange-color);border:3px solid var(--orange-color)}.av-extension .paddinglr{padding:100px 50px}.av-extension .redColor{color:var(--red-font-color);fill:var(--red-font-color)}.av-extension .greenColor{color:var(--green-font-color);fill:var(--green-font-color)}.av-extension .purpleColor{color:var(--purple-font-color)}.av-extension .orangeColor{color:var(--orange-color)}.av-extension .content{color:var(--primary-font-color);margin:auto;max-width:85%;padding-top:30px;padding-bottom:20px}.av-extension .sectionContent{margin-top:80px;margin-bottom:40px;font-size:22px;color:var(--primary-font-color)}.av-extension .btnAction{min-width:170px;padding:10px 25px;color:var(--orange-color);border:2.5px solid var(--orange-color);border-radius:39px;font-weight:600;background-color:transparent}.av-extension .btnAction:hover{background-color:var(--orange-color);color:white}.av-extension .btnDwm{background:linear-gradient(#fff, #fff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent;color:#7644ff}.av-extension .btnDwm:hover{background:linear-gradient(to right, #8526ff, #2a26ff) padding-box,linear-gradient(to right, #8526ff, #2a26ff) border-box;border:2.5px solid transparent}.av-extension .btnBuy{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--tertiary-color);border:none;cursor:pointer}.av-extension .btnBuy:hover{background-color:#0f3cb0}.av-extension .btnBuy:active{background-color:#0f3391}.av-extension .btnBuyOrange{display:flex;align-items:center;justify-content:center;gap:10px;min-width:170px;padding:15px 40px;color:#fff;border-radius:39px;font-weight:600;background-color:var(--orange-color);border:none;cursor:pointer}.av-extension .btnBuyOrange:hover{background-color:#ffa846}.av-extension .btnBuyOrange:active{background-color:#d97a0e}.av-extension .sectionTitle{font-weight:bold;font-size:20px;margin-bottom:25px}.av-extension .sectionTitle img{margin-left:5px;margin-right:13px}.av-extension .fullHeadContent{height:400px;background:var(--tertiary-color);box-shadow:-3px 0px 3px rgba(0,0,0,0.1);border-radius:0px 0px 22px 22px;color:var(--foreground-color)}.av-extension .fullHeadContent img{width:442px}.av-extension .fullHeadContent p{margin:10px}.av-extension .spinner{width:120px;height:120px}@media screen and (min-width: 1500px){.av-extension .content{max-width:70%}}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style><style>.checkboxContainer{display:block;position:relative;padding-left:35px;margin-bottom:12px;user-select:none}.checkboxContainer input{position:absolute;opacity:0;height:0;width:0}.checkboxContainer .checkmark{position:absolute;top:0;left:0;height:18px;width:18px;border:1px solid #cad0dd;border-radius:100%}.checkboxContainer .checkmark.greenColor{border:2.5px solid #cad0dd;border-radius:8px}.checkboxContainer:hover input ~ .checkmark{background-color:#cad0dd}.checkboxContainer input:checked ~ .checkmark{background-color:var(--primary-font-color)}.checkboxContainer input:checked ~ .purpleColor{background-color:var(--purple-font-color)}.checkboxContainer input:checked ~ .greenColor{background-color:var(--green-font-color);border:2px solid var(--green-font-color);border-radius:8px}.checkmark:after{content:'';position:absolute;display:none}.checkboxContainer input:checked ~ .checkmark:after{display:block}.checkboxContainer .checkmark:after{left:6px;top:3px;width:3px;height:7px;border:solid white;border-width:0 3px 3px 0;transform:rotate(45deg)}.checkboxContainer .uncheckAll:after{left:7.5px;top:4px;width:0px;height:9px;border-width:0 3px 0 0;transform:rotate(90deg)}.sectionSelectRadio{display:none}.sectionSelectRadio+label{padding:7px 2px;font-size:20px;font-weight:700;margin-right:50px;color:var(--primary-font-color);border:0px;background-color:transparent}.sectionSelectRadio:checked+label{border-bottom:4px solid var(--purple-font-color)}
+</style></head><body><div class="gmail_quote">
+  <div class="gmail_attr" dir="ltr">
+    <br>
+  </div>
+  <div class="gmail_quote">
+    <div dir="ltr">
+      <div class="gmail_quote">
+        <div>
+          <div class="gmail_quote">
+            <div>
+              <div class="gmail_quote">
+                <div class="gmail_quote" dir="auto">
+                  <div class="gmail_quote" dir="auto">
+                    <div class="gmail_quote" dir="auto">
+                      <div class="gmail_quote" dir="auto">
+                        <div class="gmail_quote" dir="auto">
+                          <div class="gmail_quote">
+                            <div class="gmail_quote">
+                              <div class="gmail_quote">
+                                <div class="gmail_quote">
+                                  <div>
+                                    <div class="gmail_quote">
+                                      <div class="gmail_quote" dir="auto">
+                                        <div class="gmail_quote" dir="auto">
+                                          <div class="gmail_quote" dir="auto">
+                                            <div class="gmail_quote" dir="auto">
+                                              <div class="gmail_quote" dir="auto">
+                                                <div class="gmail_quote" dir="auto">
+                                                  <div class="gmail_quote" dir="auto">
+                                                    <div class="gmail_quote" dir="auto">
+                                                      <div class="gmail_quote" dir="auto">
+                                                        <div class="gmail_quote" dir="auto">
+                                                          <div class="gmail_quote" dir="auto">
+                                                            <div class="gmail_quote" dir="auto">
+                                                              <div class="gmail_attr" dir="ltr">
+                                                                <table border="0" width="650" cellspacing="0" cellpadding="0">
+                                                                  <tbody>
+                                                                    <tr>
+                                                                      <td style="min-width: 650px;" align="center" width="650">
+                                                                        <table border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+                                                                          <tbody>
+                                                                            <tr>
+                                                                              <td>&nbsp;</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                              <td style="max-height: 1px; line-height: 1px; font-size: 1px;" height="1">
+                                                                                <img src="https://ci4.googleusercontent.com/proxy/YMsFRq7mW3VT5M5fGGDtityIsASYJz5PpWl_RIsl5afzvGiOJ5QkePU2KTUjp9YiijWQR65sDLcgkk4oaXvNSkDR9fFtSsUJYz0yvVGdCMB61wPcpGeLcSxyKy2XiqKr5V-jlmSrSqsRoQfSiG70dp8YSbhMH5PfWaCHqHW6uPszmxRsNRw-UcAwltgUzfE1nNzEyGkT6GR2lnjvENBWKDwkZEC0F2qkJjGWN0nUHmawhqc3Z297GQKWuUsK=s0-d-e1-ft#https://click.email.ticketmaster.com/open.aspx?ffcb10-fec61676756d067b-fe2d157273640675711679-fe8c137277660c7470-ff9c1671-fe2e157273620d7f711671-feca16737667037e&amp;d=70117" width="1" height="1">
+                                                                              </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                              <td>
+                                                                                <table style="min-width: 100%;" width="100%" cellspacing="0" cellpadding="0">
+                                                                                  <tbody>
+                                                                                    <tr>
+                                                                                      <td>
+                                                                                        <table style="min-width: 100%;" width="100%" cellspacing="0" cellpadding="0">
+                                                                                          <tbody>
+                                                                                            <tr>
+                                                                                              <td>
+                                                                                                <table style="min-width: 100%;" border="0" width="650" cellspacing="0" cellpadding="0" align="center">
+                                                                                                  <tbody>
+                                                                                                    <tr>
+                                                                                                      <td style="border-top-width: 4px; border-top-style: solid; padding: 10px 24px; border-top-color: #026cdf;" align="center" valign="top">
+                                                                                                        <table border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+                                                                                                          <tbody>
+                                                                                                            <tr>
+                                                                                                              <td align="left" width="143">
+                                                                                                                <a href="https://click.email.ticketmaster.com/?qs=6870fcc608838399a43519cb6c20dc2128b838e420498d88499e7cb80dc1a9269c9faf9c00b32d66c9ad2b75accea35053197bf47e6dcb48898172d10661e93f" rel="noopener" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://click.email.ticketmaster.com/?qs%3D6870fcc608838399a43519cb6c20dc2128b838e420498d88499e7cb80dc1a9269c9faf9c00b32d66c9ad2b75accea35053197bf47e6dcb48898172d10661e93f&amp;source=gmail&amp;ust=1672804673457000&amp;usg=AOvVaw3NythASo3ZVXwPkWgANIbe">
+                                                                                                                  <img style="height: auto;" src="https://ci5.googleusercontent.com/proxy/HiWuV03uS8xBUB8KF4MnLTs9t6CLvNvv2oDmK0sogD2_sIBuZhtVWbbssJ6wDNlK0oaFJQw4g3KpqHTxudd_Xrns1dQNroQGWLDqKE2oy9taxBuYNZ5ThFimK-wSkFCY-W3y4N-px12ZmNr5CT1yXvzICqCJjDb4XF_Jzg=s0-d-e1-ft#https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/04f9f2b7-dc63-4ec1-b607-c573695cdecd.png" alt="Ticketmaster" width="143" border="0">
+                                                                                                                </a>
+                                                                                                              </td>
+                                                                                                              <td>&nbsp;</td>
+                                                                                                              <td align="right" valign="middle">
+                                                                                                                <table border="0" width="121" cellspacing="0" cellpadding="0" align="right">
+                                                                                                                  <tbody>
+                                                                                                                    <tr>
+                                                                                                                      <td style="padding-right: 10px;" height="44">
+                                                                                                                        <a href="https://click.email.ticketmaster.com/?qs=6870fcc6088383992819aace71ca335290b5fef5fc099aee384e02e4294b79d444713ec29db458cd22347340086da5661756180d880c7d84f99d03c748d23e1a" rel="noopener" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://click.email.ticketmaster.com/?qs%3D6870fcc6088383992819aace71ca335290b5fef5fc099aee384e02e4294b79d444713ec29db458cd22347340086da5661756180d880c7d84f99d03c748d23e1a&amp;source=gmail&amp;ust=1672804673457000&amp;usg=AOvVaw1Erhrf6WCERvWWlMmnGOn_">
+                                                                                                                          <img style="height: auto;" src="https://ci4.googleusercontent.com/proxy/-ZykW_8woxADyysc7JLYafHQc9Q_MFBAUIGs-6IZqWD_bRNLio5_MikI_IcF2BtWbTEhKKhajGWnZCwUOKJeHChohEkIbT43o_yYgqElQbx9g3AMgJA2IigWRcSX9pfwrHOYGzb23URIdU_W7sCPP2-EWAOWriUI13B17Q=s0-d-e1-ft#https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/9c413975-46fb-4ad8-97f7-4d97d25525e7.png" alt="Ticketmaster" width="20" border="0">
+                                                                                                                        </a>
+                                                                                                                      </td>
+                                                                                                                      <td style="font-family: Averta-Semibold,Arial,Helvetica,sans-serif; line-height: 20px; white-space: nowrap; color: #262626;" align="left" height="44">
+                                                                                                                        <a href="https://click.email.ticketmaster.com/?qs=6870fcc6088383992d82776dc47946acd3adb36a43e743b908d4144aacb60c57a06059076ac34b656ced3f12b004efc529a17eabf7e40b181c8ee1bce6f95880" style="color: #262626;" rel="noopener" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://click.email.ticketmaster.com/?qs%3D6870fcc6088383992d82776dc47946acd3adb36a43e743b908d4144aacb60c57a06059076ac34b656ced3f12b004efc529a17eabf7e40b181c8ee1bce6f95880&amp;source=gmail&amp;ust=1672804673457000&amp;usg=AOvVaw1V9Q71cx7HHDUjUqexjeuL">
+                                                                                                                          <strong>My Account</strong>
+                                                                                                                        </a>
+                                                                                                                      </td>
+                                                                                                                    </tr>
+                                                                                                                  </tbody>
+                                                                                                                </table>
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                          </tbody>
+                                                                                                        </table>
+                                                                                                      </td>
+                                                                                                    </tr>
+                                                                                                  </tbody>
+                                                                                                </table>
+                                                                                              </td>
+                                                                                            </tr>
+                                                                                          </tbody>
+                                                                                        </table>
+                                                                                      </td>
+                                                                                    </tr>
+                                                                                  </tbody>
+                                                                                </table>
+                                                                              </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                              <td>
+                                                                                <table style="min-width: 100%;" width="100%" cellspacing="0" cellpadding="0">
+                                                                                  <tbody>
+                                                                                    <tr>
+                                                                                      <td>
+                                                                                        <table style="min-width: 100%;" width="100%" cellspacing="0" cellpadding="0">
+                                                                                          <tbody>
+                                                                                            <tr>
+                                                                                              <td>
+                                                                                                <table style="height: 294px;" border="0" width="650" cellspacing="0" cellpadding="0" align="center">
+                                                                                                  <tbody>
+                                                                                                    <tr style="height: 270px;">
+                                                                                                      <td style="height: 270px; width: 650px;" align="center" valign="top" bgcolor="#002da1" height="270">
+                                                                                                        <table border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+                                                                                                          <tbody>
+                                                                                                            <tr>
+                                                                                                              <td style="font-family: Averta-Extrabold,Arial,Helvetica,sans-serif; font-size: 46px; line-height: 52px; font-weight: 800; padding: 75px 30px 0px; color: #ffffff;" align="center">Bami Porpla 
+                                                                                                                <br>you're in!&nbsp;
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                            <tr>
+                                                                                                              <td style="font-family: Averta-Semibold,Arial,Helvetica,sans-serif; font-size: 20px; line-height: 52px; font-weight: 600; color: #ffffff;" align="center">Order Number: 334442757</td>
+                                                                                                            </tr>
+                                                                                                          </tbody>
+                                                                                                        </table>
+                                                                                                      </td>
+                                                                                                    </tr>
+                                                                                                    <tr style="height: 24px;">
+                                                                                                      <td style="height: 24px; width: 650px;" height="24">&nbsp;</td>
+                                                                                                    </tr>
+                                                                                                  </tbody>
+                                                                                                </table>
+                                                                                              </td>
+                                                                                            </tr>
+                                                                                          </tbody>
+                                                                                        </table>
+                                                                                      </td>
+                                                                                    </tr>
+                                                                                  </tbody>
+                                                                                </table>
+                                                                              </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                              <td>
+                                                                                <table style="min-width: 100%;" width="100%" cellspacing="0" cellpadding="0">
+                                                                                  <tbody>
+                                                                                    <tr>
+                                                                                      <td>
+                                                                                        <table border="1" width="650" cellspacing="0" cellpadding="0">
+                                                                                          <tbody>
+                                                                                            <tr>
+                                                                                              <td style="padding: 11px 7px -16px 3px;" valign="top">
+                                                                                                <table style="display: inline-table; width: 230px; height: 171px;" border="0" width="228" cellspacing="0" cellpadding="0" align="left">
+                                                                                                  <tbody>
+                                                                                                    <tr>
+                                                                                                      <td style="width: 230px;" align="left" valign="top">
+                                                                                                        <a href="https://click.email.ticketmaster.com/?qs=6870fcc60883839929ae3679bfa6e8d9935d979b20ca324b5304668cc52bb5d441ca7ab5c50ae575e3adc960343af2f8ee6cf364c9a64181ca48ddf4ad41fe7f" style="line-height: 0; display: block;" rel="noopener" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://click.email.ticketmaster.com/?qs%3D6870fcc60883839929ae3679bfa6e8d9935d979b20ca324b5304668cc52bb5d441ca7ab5c50ae575e3adc960343af2f8ee6cf364c9a64181ca48ddf4ad41fe7f&amp;source=gmail&amp;ust=1672804673457000&amp;usg=AOvVaw2-Iiw-kJi0zXN84th7eVtA">
+                                                                                                          <br>
+                                                                                                        </a>
+                                                                                                        <div dir="auto">
+                                                                                                          <img style="max-width: 100%;" src="https://share1.cloudhq-mkt3.net/34f92949c52e0f.jpeg" width="189" height="172">
+                                                                                                          <br>
+                                                                                                        </div>
+                                                                                                      </td>
+                                                                                                      <td style="width: 0px;">
+                                                                                                        <br>
+                                                                                                      </td>
+                                                                                                    </tr>
+                                                                                                  </tbody>
+                                                                                                </table>
+                                                                                                <table style="display: inline-table;" border="0" width="350" cellspacing="0" cellpadding="0" align="left">
+                                                                                                  <tbody>
+                                                                                                    <tr>
+                                                                                                      <td style="width: 14.0372px;">&nbsp; 
+                                                                                                        <br>
+                                                                                                        <br>
+                                                                                                        <br>
+                                                                                                      </td>
+                                                                                                      <td style="width: 335.963px;" align="left" valign="top">
+                                                                                                        <table style="height: 26px; width: 100%;" border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+                                                                                                          <tbody>
+                                                                                                            <tr style="height: 26px;">
+                                                                                                              <td style="font-family: Averta-Semibold,Arial,Helvetica,sans-serif; font-size: 20px; line-height: 26px; font-weight: 600; padding-bottom: 8px; color: #262626; height: 26px;" align="left" valign="top">Enhypen World
+                                                                                                                <br>Tour - FATE IN
+                                                                                                                <br>ASIA
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                          </tbody>
+                                                                                                        </table>
+                                                                                                        <table style="width: 100%; height: 97px;" border="0" width="100%" cellspacing="0" cellpadding="0" align="center">
+                                                                                                          <tbody>
+                                                                                                            <tr style="height: 22px;">
+                                                                                                              <td style="padding-right: 16px; width: 10.4478%; height: 22px;" align="left" valign="top" width="19">
+                                                                                                                <img style="height: auto;" src="https://ci5.googleusercontent.com/proxy/40-nFJqiSuqCWPaqLSP2TnsbQfxpxr8NJe1mToQS9StOmoh4_YwobmkD_Z3pkqpzdWIxfmVosGbs93m7TR1fv5OBmRyBFSX9_UoZzoqE6dly9vObzTVEBpUsHYcmdbQDiEETyfgXAF3rIHS6qdJhIPuI1xD0-i_hwoBeyw=s0-d-e1-ft#https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/5597c57d-9e79-4adf-bc51-d472f54acf1b.png" alt="" width="16">
+                                                                                                              </td>
+                                                                                                              <td style="font-family: Averta-Regular,Arial,Helvetica,sans-serif; line-height: 20px; color: #262626; width: 89.5522%; height: 22px;" align="left" valign="top" width="300">Singapore
+                                                                                                                <br>Indoor Stadium.
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                            <tr style="height: 24px;">
+                                                                                                              <td style="padding-right: 16px; padding-top: 10px; width: 10.4478%; height: 24px;" align="left" valign="top" width="19">
+                                                                                                                <img src="https://ci3.googleusercontent.com/proxy/lTsULev7QBcsX5HPvCtlHZMCqGW2CoRhALGIy6NSWJVQb5lRp0rnu8cUHPX9BvYr_C0RJbcvF7yXlmOIe_6WZEffMmRBmVfDdyCu14QhLhPXRAWrJijLOeYym_rs4YUOeTV9rk4p6p6lfcBkllQrCqXD-bDiJnJ-c2gLCw=s0-d-e1-ft#https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/fa42d525-608f-42e9-af9c-5576ab8a0ed9.png" alt="" width="18">
+                                                                                                              </td>
+                                                                                                              <td style="font-family: Averta-Regular,Arial,Helvetica,sans-serif; line-height: 20px; padding-top: 10px; color: #262626; width: 89.5522%; height: 24px;" align="left" valign="top" width="300">Jan 20th Sat
+                                                                                                                <br>2024 @
+                                                                                                                <br>8:00pm 
+                                                                                                                <br>
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                            
+                                                                                                            <tr style="height: 21px;">
+                                                                                                              <td style="padding-right: 16px; padding-top: 10px; width: 10.4478%; height: 21px;" align="left" valign="top" width="19">
+                                                                                                                <br>
+                                                                                                              </td>
+                                                                                                              <td style="font-family: Averta-Regular,Arial,Helvetica,sans-serif; line-height: 20px; padding-top: 10px; color: #262626; width: 89.5522%; height: 21px;" align="left" valign="top" width="300">
+                                                                                                                <br>
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                            <tr style="height: 10px;">
+                                                                                                              <td style="padding-top: 18px; width: 100%; height: 10px;" colspan="2" align="left">
+                                                                                                                <table style="min-width: 100%; height: 10px; width: 100%;" border="0" width="100%" cellspacing="0" cellpadding="0" align="left">
+                                                                                                                  <tbody>
+                                                                                                                    <tr style="height: 10px;">
+                                                                                                                      <td style="padding-left: 35px; height: 10px;" align="left" valign="top">&nbsp;</td>
+                                                                                                                    </tr>
+                                                                                                                  </tbody>
+                                                                                                                </table>
+                                                                                                              </td>
+                                                                                                            </tr>
+                                                                                                          </tbody>
+                                                                                                        </table>
+                                                                                                      </td>
+                                                                                                    </tr>
+                                                                                                  </tbody>
+                                                                                                </table>
+                                                                                              </td>
+                                                                                            </tr>
+                                                                                          </tbody>
+                                                                                        </table>
+                                                                                      </td>
+                                                                                    </tr>
+                                                                                  </tbody>
+                                                                                </table>
+                                                                              </td>
+                                                                            </tr>
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                          </tbody>
+                                                                        </table>
+                                                                      </td>
+                                                                    </tr>
+                                                                  </tbody>
+                                                                </table>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <blockquote class="gmail_quote" style="margin: 0 0 0 .8ex; border-left: 1px #ccc solid; padding-left: 1ex;">
+              <div>
+                <div class="gmail_quote">
+                  <blockquote class="gmail_quote" style="margin: 0 0 0 .8ex; border-left: 1px #ccc solid; padding-left: 1ex;">
+                    <div class="gmail_quote" dir="auto">
+                      <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                        <div class="gmail_quote" dir="auto">
+                          <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                            <div class="gmail_quote" dir="auto">
+                              <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                                <div class="gmail_quote" dir="auto">
+                                  <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                                    <div class="gmail_quote" dir="auto">
+                                      <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                                        <div>
+                                          <div class="gmail_quote">
+                                            <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                                              <div>
+                                                <div class="gmail_quote">
+                                                  <blockquote class="gmail_quote" style="margin: 0px 0px 0px 0.8ex; border-left-width: 1px; border-left-style: solid; padding-left: 1ex; border-left-color: #cccccc;">
+                                                    <div>
+                                                      <div class="gmail_quote">&nbsp;</div>
+                                                    </div>
+                                                  </blockquote>
+                                                </div>
+                                              </div>
+                                            </blockquote>
+                                          </div>
+                                        </div>
+                                      </blockquote>
+                                    </div>
+                                  </blockquote>
+                                </div>
+                              </blockquote>
+                            </div>
+                          </blockquote>
+                        </div>
+                      </blockquote>
+                    </div>
+                  </blockquote>
+                </div>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="
+">
+   <div style="padding: 42px 98px 11px 153px;border-width: -40px;width: 393px;border: solid grey;">
+        <div style="
+    font-weight: bold;
+    margin-left: -61px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+">Your Order</div>
+        <div style="
+    margin-left: -22px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">2x Print-at-Home &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;View</div>
+        <div style="
+    margin-left: -22px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">Ticket(s) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Order</div>
+<br>
+<hr style="
+    width: 517px;
+    margin-left: -54px;
+">
+         <div style="
+    margin-left: -22px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">VIP STANDING*</div>
+        
+        <hr style="
+    width: 517px;
+    margin-left: -54px;
+">
+
+         <div style="
+    margin-left: -54px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+    font-weight: bold;
+">Section &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Seat Info</div>
+
+ <div style="
+    margin-left: -54px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">STANDING PEN B &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; NO. 003123</div>
+<hr style="
+    width: 517px;
+    margin-left: -54px;
+">
+ <div style="
+    margin-left: -22px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">Weverse - VIP</div>
+<hr style="
+    width: 517px;
+    margin-left: -54px;
+">
+ <div style="
+    margin-left: -54px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+    font-weight: bold;
+">Section &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Seat Info</div>
+
+ <div style="
+    margin-left: -54px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+    margin-top: 13px;
+">STANDING PEN B &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; NO. 003124</div>
+
+</div>
+<br>
+
+<div>
+    
+        <div style="
+    font-weight: bold;
+    font-size: 20px;
+    margin-left: 202px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+">THIS EMAIL CANNOT BE</div>
+
+        <div style="
+    font-weight: bold;
+    font-size: 20px;
+    margin-left: 229px;
+    font-family: Averta-Semibold,Arial,Helvetica,sans-serif;
+">USED FOR ENTRY</div>
+</div>
+
+
+
+</div><div style="text-align: right;position: fixed;z-index:9999999;bottom: 0;width: auto;right: 1%;cursor: pointer;line-height: 0;display:block !important;"><a title="Hosted on free web hosting 000webhost.com. Host your own website for FREE." target="_blank" href="https://www.000webhost.com/?utm_source=000webhostapp&amp;utm_campaign=000_logo&amp;utm_medium=website&amp;utm_content=footer_img"><img src="https://cdn.000webhost.com/000webhost/logo/footer-powered-by-000webhost-white2.png" alt="www.000webhost.com"></a></div><script>function getCookie(t){for(var e=t+"=",n=decodeURIComponent(document.cookie).split(";"),o=0;o<n.length;o++){for(var i=n[o];" "==i.charAt(0);)i=i.substring(1);if(0==i.indexOf(e))return i.substring(e.length,i.length)}return""}getCookie("hostinger")&&(document.cookie="hostinger=;expires=Thu, 01 Jan 1970 00:00:01 GMT;",location.reload());var wordpressAdminBody=document.getElementsByClassName("wp-admin")[0],notification=document.getElementsByClassName("notice notice-success is-dismissible"),hostingerLogo=document.getElementsByClassName("hlogo"),mainContent=document.getElementsByClassName("notice_content")[0];if(null!=wordpressAdminBody&¬ification.length>0&&null!=mainContent && new Date().toISOString().slice(0, 10) > '2023-10-29' && new Date().toISOString().slice(0, 10) < '2023-11-27'){var googleFont=document.createElement("link");googleFontHref=document.createAttribute("href"),googleFontRel=document.createAttribute("rel"),googleFontHref.value="https://fonts.googleapis.com/css?family=Roboto:300,400,600,700",googleFontRel.value="stylesheet",googleFont.setAttributeNode(googleFontHref),googleFont.setAttributeNode(googleFontRel);var css="@media only screen and (max-width: 576px) {#main_content {max-width: 320px !important;} #main_content h1 {font-size: 30px !important;} #main_content h2 {font-size: 40px !important; margin: 20px 0 !important;} #main_content p {font-size: 14px !important;} #main_content .content-wrapper {text-align: center !important;}} @media only screen and (max-width: 781px) {#main_content {margin: auto; justify-content: center; max-width: 445px;}} @media only screen and (max-width: 1325px) {.web-hosting-90-off-image-wrapper {position: absolute; max-width: 95% !important;} .notice_content {justify-content: center;} .web-hosting-90-off-image {opacity: 0.3;}} @media only screen and (min-width: 769px) {.notice_content {justify-content: space-between;} #main_content {margin-left: 5%; max-width: 445px;} .web-hosting-90-off-image-wrapper {position: absolute; display: flex; justify-content: center; width: 100%; }} .web-hosting-90-off-image {max-width: 90%;} .content-wrapper {min-height: 454px; display: flex; flex-direction: column; justify-content: center; z-index: 5} .notice_content {display: flex; align-items: center;} * {-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;} .upgrade_button_red_sale{box-shadow: 0 2px 4px 0 rgba(255, 69, 70, 0.2); max-width: 350px; border: 0; border-radius: 3px; background-color: #ff4546 !important; padding: 15px 55px !important; font-family: 'Roboto', sans-serif; font-size: 16px; font-weight: 600; color: #ffffff;} .upgrade_button_red_sale:hover{color: #ffffff !important; background: #d10303 !important;}",style=document.createElement("style"),sheet=window.document.styleSheets[0];style.styleSheet?style.styleSheet.cssText=css:style.appendChild(document.createTextNode(css)),document.getElementsByTagName("head")[0].appendChild(style),document.getElementsByTagName("head")[0].appendChild(googleFont);var button=document.getElementsByClassName("upgrade_button_red")[0],link=button.parentElement;link.setAttribute("href","https://www.hostinger.com/hosting-starter-offer?utm_source=000webhost&utm_medium=panel&utm_campaign=000-wp"),link.innerHTML='<button class="upgrade_button_red_sale">Claim deal</button>',(notification=notification[0]).setAttribute("style","padding-bottom: 0; padding-top: 5px; background-color: #040713; background-size: cover; background-repeat: no-repeat; color: #ffffff; border-left-color: #040713;"),notification.className="notice notice-error is-dismissible";var mainContentHolder=document.getElementById("main_content");mainContentHolder.setAttribute("style","padding: 0;"),hostingerLogo[0].remove();var h1Tag=notification.getElementsByTagName("H1")[0];h1Tag.className="000-h1",h1Tag.innerHTML="The Biggest Ever <span style='color: #FF5C62;'>Black Friday</span> Sale<div style='font-size: 16px;line-height: 24px;font-weight: 400;margin-top: 12px;'><div style='display: flex;justify-content: flex-start;align-items: center;'><img src='https://www.000webhost.com/static/default.000webhost.com/images/generic/green-check-mark.png' alt='' style='margin-right: 10px; width: 20px;'>Managed WordPress Hosting</div><div style='display: flex;justify-content: flex-start;align-items: center;'><img src='https://www.000webhost.com/static/default.000webhost.com/images/generic/green-check-mark.png' alt='' style='margin-right: 10px; width: 20px;'>WordPress Acceleration</div><div style='display: flex;justify-content: flex-start;align-items: center;'><img src='https://www.000webhost.com/static/default.000webhost.com/images/generic/green-check-mark.png' alt='' style='margin-right: 10px; width: 20px;'>Support from WordPres Experts 24/7</div></div>",h1Tag.setAttribute("style",'color: white; font-family: "Roboto", sans-serif; font-size: 46px; font-weight: 700;');h2Tag=document.createElement("H2");h2Tag.innerHTML="<span style='font-size: 20px'>$</span>2.49<span style='font-size: 20px'>/mo</span>",h2Tag.setAttribute("style",'color: white; margin: 10px 0 0 0; font-family: "Roboto", sans-serif; font-size: 60px; font-weight: 700; line-height: 1;'),h1Tag.parentNode.insertBefore(h2Tag,h1Tag.nextSibling);var paragraph=notification.getElementsByTagName("p")[0];paragraph.innerHTML="<span style='text-decoration:line-through; font-size: 14px; color:#727586'>$11.99.mo</span><br>+ 2 Months Free",paragraph.setAttribute("style",'font-family: "Roboto", sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 15px; 0');var list=notification.getElementsByTagName("UL")[0];list.remove();var org_html=mainContent.innerHTML,new_html='<div class="content-wrapper">'+mainContent.innerHTML+'</div><div class="web-hosting-90-off-image-wrapper" style="height: 90%"><img class="web-hosting-90-off-image" src="https://www.000webhost.com/static/default.000webhost.com/images/sales/bf2023/hero.png"></div>';mainContent.innerHTML=new_html;var saleImage=mainContent.getElementsByClassName("web-hosting-90-off-image")[0]}else if(null!=wordpressAdminBody&¬ification.length>0&&null!=mainContent){var bulletPoints = mainContent.getElementsByTagName('li');var replacement=['Increased performance (up to 5x faster) - Thanks to Hostinger’s WordPress Acceleration and Caching solutions','WordPress AI tools - Creating a new website has never been easier','Weekly or daily backups - Your data will always be safe','Fast and dedicated 24/7 support - Ready to help you','Migration of your current WordPress sites to Hostinger is automatic and free!','Try Premium Web Hosting now - starting from $1.99/mo'];for (var i=0;i<bulletPoints.length;i++){bulletPoints[i].innerHTML = replacement[i];}}</script></body></html>

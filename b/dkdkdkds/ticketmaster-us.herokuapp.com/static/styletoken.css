@@ -1,0 +1,47 @@
+@font-face {
+    font-family: logo;
+    src: url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.eot");
+    src: url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/150037e11f159dca84bc4c04549094b6.svg#Averta-Regular")format("svg");
+}
+
+@font-face {
+    font-family: "san-francisco-regular";
+    src: url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.eot");
+    src: url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/876e42901e002174aa13adc0ccd63a50.svg#San Francisco Display Regular")format("svg");
+    }
+@font-face {
+    font-family: "averta-custom";
+    src: url(font/Averta-Semibold.otf)
+}
+@font-face {
+      font-family: "titillium";
+      src: url(fonts/Titillium.woff);
+    }
+@font-face {
+  font-family: 'Averta';
+  src: url("fonts/Averta-Regular.woff");
+  font-weight: semi-bold;
+  font-style: normal;
+}
+
+@font-face {
+    font-family: averta_regular;
+    src: url(fonts/Averta-Semibold.otf)
+}
+
+@font-face {
+    font-family: averta_semibold;
+    src: url(fonts/Averta-SemiBold.woff2) format("woff2")
+}
+
+main {
+    font-family: "titillium";
+}

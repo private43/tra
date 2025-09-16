@@ -1,0 +1,5309 @@
+
+<!DOCTYPE html>
+<html lang="en" manifest="tkt.manifest">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#20252c">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="apple-touch-icon" href="css/image/icon.png">
+    <link rel="manifest" href="./static/manifest.json">
+    <title>Ticketmaster</title>
+    <script>
+
+
+        // Countdown logic for each timer
+        // function initializeCountdown(countdownId) {
+        //   const targetDate = new Date();
+        //   targetDate.setDate(targetDate.getDate() + 7);
+
+        //   function updateCountdown() {
+        //     const now = new Date();
+        //     const difference = targetDate - now;
+
+        //     const container = document.getElementById(countdownId);
+
+        //     if (!container) return;
+
+        //     const daysElem = container.querySelector('.days');
+        //     const hoursElem = container.querySelector('.hours');
+        //     const minutesElem = container.querySelector('.minutes');
+        //     const secondsElem = container.querySelector('.seconds');
+
+        //     if (difference <= 0) {
+        //       clearInterval(timer);
+        //       container.innerHTML = "<h4>Time's up! 🎉</h4>";
+        //       return;
+        //     }
+
+        //     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        //     const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        //     const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        //     const seconds = Math.floor((difference / 1000) % 60);
+
+        //     daysElem.textContent = days;
+        //     hoursElem.textContent = hours;
+        //     minutesElem.textContent = minutes;
+        //     secondsElem.textContent = seconds;
+        //   }
+
+        //   const timer = setInterval(updateCountdown, 1000);
+        //   updateCountdown();
+        // }
+
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register("./static/service-worker.js")
+                .then(function (registration) {
+                    console.log('Service Worker registered with scope:', registration.scope);
+                })
+                .catch(function (error) {
+                    console.error('Service Worker registration failed:', error);
+                });
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: Averta;
+            src: url("css/fonts/AvertaDemoPECuttedDemo-Regular.otf") format("opentype");
+        }
+
+
+        @font-face {
+            font-family: SanFrancisco;
+            src: url("css/fonts/SFUIText-Light.otf") format("opentype");
+        }
+
+        @font-face {
+            font-family: Avenir;
+            src: url("css/fonts/Avenir.ttf");
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: rgb(4, 98, 222);
+            --headergrey: rgb(32, 37, 44);
+            --text: #363949;
+            --white: #fffdfe;
+            --offwhite: #cecece;
+            --onyx: #888;
+            --dimonyx: #ddd;
+            --zima-blue: rgb(8, 108, 220);
+            --purple-que: rgb(110, 39, 109);
+        }
+
+        html,
+        body {
+            font-family: "Avenir", "SanFrancisco", "Averta", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--headergrey);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            overflow-y: hidden !important;
+
+
+
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            background: var(--white);
+        }
+
+        header {
+            background-color: var(--headergrey);
+            color: var(--white);
+            display: flex;
+            position: relative;
+            padding: 1rem;
+
+        }
+
+        footer {
+            font-family: "Averta", Arial, Helvetica, sans-serif !important;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.3rem 1rem 2rem 1rem;
+            position: fixed;
+            width: 100%;
+            bottom: 0rem;
+            border-top: 1px solid var(--dimonyx);
+        }
+
+        footer span {
+            text-align: center;
+        }
+
+        footer span p {
+            color: var(--onyx);
+            font-size: .65rem;
+            margin-top: -.2rem;
+            text-transform: capitalize;
+            text-align: center;
+
+        }
+
+        footer img {
+            width: 30px;
+            height: 30px;
+        }
+
+
+        h3 {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+
+
+        @keyframes fadeout {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                display: none;
+            }
+        }
+
+        @keyframes fadein {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+
+            }
+        }
+
+
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+
+        }
+
+
+
+        .close-btn {
+            cursor: pointer;
+        }
+
+
+
+        .events {
+            height: 50vh;
+
+        }
+
+        .events header {
+            justify-content: center;
+            position: fixed;
+            width: 100%;
+            z-index: 99;
+            top: 0;
+            left: 0;
+        }
+
+        .events header h3,
+        .tickets header h3 {
+            font-weight: 500;
+        }
+
+        .events header h3:last-child {
+            position: absolute;
+            right: 1rem;
+        }
+
+        .events main {
+            -webkit-appearance: none;
+            margin: 0;
+            padding: 0;
+            margin: 4.5rem .5rem 1rem .5rem;
+
+
+        }
+
+        .events .imgbox {
+            position: relative;
+
+            height: 13.8rem;
+            width: 100%;
+            text-align: center;
+            color: var(--offwhite);
+            animation: fadein .3s linear forwards;
+        }
+
+      
+
+        .events .imgbox .overlay {
+            height: 13.8rem;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6), rgba(0, 0, 0));
+
+        }
+
+        .events .imgbox .text-area {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .event-timelocation {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        #event-date,
+        #event-location {
+            text-transform: capitalize;
+        }
+
+        .event-timelocation svg {
+            width: .3rem;
+            height: .3rem;
+            border-radius: 50%;
+            background-color: var(--white);
+
+            fill: var(--white);
+        }
+
+        .event-ticket-no {
+            font-size: 14px;
+            font-weight: lighter;
+        }
+
+        .text-area h4 {
+            display: flex;
+            margin-top: .2rem;
+
+        }
+
+        .text-area h4 img {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.2rem;
+        }
+
+        .main-footer {
+            background-color: var(--purple-que);
+            color: var(--white);
+            margin: .5rem .5rem .5rem 0;
+            padding: 1rem;
+            border-radius: .2rem;
+            position: fixed;
+            bottom: 5rem;
+            font-family: "Averta", Arial, Helvetica, sans-serif !important;
+            animation: fadein 1s linear forwards;
+            display: none;
+        }
+
+        .main-footer .options-can {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+        .main-footer h3 {
+            width: 85%;
+            font-size: 13px;
+        }
+
+        .main-footer .options-can button {
+
+            text-align: center;
+            -webkit-appearance: none;
+            -webkit-border-radius: 0px;
+            border-radius: .2rem;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--blue);
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 0;
+            height: 1.5rem;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        .main-footer .options-can h3 {
+            width: 60%
+        }
+
+
+        .main-footer span.close-btn {
+            fill: var(--white);
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .main-footer .questions {
+            font-weight: bold;
+        }
+
+        .vanish {
+            animation: fadeout .3s linear forwards;
+        }
+
+        .appear {
+            display: block;
+            animation: fadein .5s linear forwards;
+        }
+
+        .appear-t {
+            display: inherit;
+            animation: fadein 1s linear forwards;
+        }
+
+
+
+
+
+
+
+
+
+        .tickets {
+            height: fit-content;
+            z-index: 50;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: none;
+            transition: all.3s ease;
+
+        }
+
+        .tickets header {
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+
+        }
+
+
+        .tickets header h3:first-child,
+        .tickets header h3:last-child {
+            position: absolute;
+
+        }
+
+        .tickets header h3 {
+            font-weight: 500;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tickets header h3:first-child {
+            left: 1rem;
+        }
+
+        .tickets header h3:last-child {
+            right: 1rem;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .tickets header svg {
+            fill: var(--white);
+            margin-top: .2rem;
+            width: 2.2rem;
+            height: 2.2rem;
+        }
+
+        .tickets main {
+            margin-top: 3.7rem;
+            background: var(--white);
+        }
+
+        .ticketbox {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 100%;
+            overflow-x: scroll;
+            scroll-behavior: smooth;
+            overflow-y: hidden;
+            margin-top: .3rem;
+            scroll-snap-type: x mandatory;
+            scroll-padding: 10%;
+            justify-content: flex-start;
+        }
+
+        .ticketbox::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ticketbox .ticket {
+            padding: 0 2rem;
+            width: 100vw;
+            scroll-snap-align: center;
+
+        }
+
+        .ticket:first-child {}
+
+        .ticket:not(:first-child) {
+            margin-left: -3rem;
+        }
+
+
+
+        .ticketbox .ticket .top {
+            background-color: rgba(2, 87, 196);
+            display: flex;
+            flex-direction: column;
+            border-top-right-radius: .5rem;
+            border-top-left-radius: .5rem;
+            color: var(--white);
+
+        }
+
+        .ticketbox .ticket .seller {
+            text-align: center;
+            padding: .5rem;
+        }
+
+        .seller h3 {
+            font-size: 16px;
+        }
+
+        h4.mini {
+            font-weight: 100;
+            font-size: 14px;
+        }
+
+        h2.big {
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+
+        .ticketbox .ticket .top .seatinfo {
+            background-color: #0462de;
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .ticketbox .ticket .top .seatinfo .s-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ticketbox .ticket .mid {
+            position: relative;
+            text-align: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .mid img {
+            height: 13.8rem;
+            width: 18.8rem;
+            text-align: center;
+            padding-left: .7rem;
+
+        }
+
+        .mid .overlay {
+            height: 13.8rem;
+            width: 18.8rem;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6), rgba(0, 0, 0));
+        }
+
+        .mid .text-area {
+            color: var(--white);
+            position: absolute;
+            bottom: .5rem;
+            left: 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .mid .title {
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+        .mid .sub span {
+            font-size: 14px;
+            font-weight: 500;
+            text-overflow: clip;
+
+        }
+
+        .mid .sub {
+            padding: .2rem .5rem;
+        }
+
+        .sub svg {
+            width: .1rem;
+            height: .1rem;
+            border-radius: 50%;
+            background-color: var(--white);
+            fill: var(--white);
+        }
+
+        .ticket .bottom {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--offwhite);
+            margin-top: -.5rem;
+            border-top: none;
+
+        }
+
+        .ticket .bottom .other {
+            padding: 2rem .5rem;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .bottom .buttonbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bottom .buttonbox img {
+            width: 1.5rem;
+            height: 100%;
+            margin: 0 .5rem;
+
+
+        }
+
+        .bottom .buttonbox button {
+            -webkit-appearance: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: .2rem 1rem;
+            border-radius: .5rem;
+            margin-top: -.5rem;
+            background-color: rgb(28, 28, 30);
+            color: var(--white);
+        }
+
+        .bottom .barcodebox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 3rem;
+            color: var(--zima-blue);
+        }
+
+        .barcodebox h4 {
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ticket .color-bottom {
+            background: rgb(2, 87, 194);
+            height: 2.2rem;
+            width: 100%;
+            border-bottom-left-radius: .8rem;
+            border-bottom-right-radius: .8rem;
+
+        }
+
+        .tickets main .mid-dots {
+            display: flex;
+            justify-content: center;
+            margin: 1rem;
+        }
+
+        .mid-dots .dots span svg {
+            fill: var(--offwhite);
+            width: .5rem;
+            height: .5rem;
+            background-color: var(--offwhite);
+            border-radius: 50%;
+            margin: 0 .15rem;
+        }
+
+        .mid-dots .dots span svg.active {
+            fill: var(--onyx);
+            background-color: var(--onyx);
+        }
+
+
+        .tickets .tf-sell {
+            display: flex;
+            justify-content: space-between;
+            padding: 0rem;
+            margin: 0 1rem;
+        }
+
+        .tf-sell button {
+            -webkit-appearance: none;
+            padding: 1rem auto;
+            width: 50%;
+            height: 3rem;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+            border-radius: .5rem;
+            margin: 0 .5rem;
+            border: none;
+        }
+
+        .tf-sell button:first-child {
+            background-color: var(--zima-blue);
+        }
+
+        .tf-sell button:last-child {
+            background-color: var(--offwhite);
+        }
+
+        .tickets .mapbox {
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .mapbox .map img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .mapbox .map-text {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+        }
+
+        .map-text h3 {
+            font-size: 1.5rem;
+            color: rgb(85, 83, 61);
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .discover .top-header {
+            background: var(--headergrey);
+            color: #fefefe;
+            font-size: 1.2rem;
+            font-family: "Averta";
+            padding-bottom: 2rem;
+        }
+
+        .discover .top-header .header {
+            display: flex;
+            justify-content: center;
+
+
+        }
+
+        .discover .heading {
+            padding: 1rem 0;
+            font-weight: 600;
+        }
+
+        .discover .top-header .header .logoname img {
+            width: 110px;
+            padding: .8rem 0;
+            text-align: center;
+        }
+
+        .discover .flag {
+            position: absolute;
+            right: 1rem;
+
+        }
+
+        .discover .flag img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .discover .date-loc {
+            background-color: rgb(41, 50, 55);
+            margin: 0 1rem;
+
+
+            padding: 1rem;
+            font-size: .9rem;
+            height: 8rem;
+            border-radius: .3rem;
+            animation: fadein .5s linear forwards;
+        }
+
+
+        .discover .date-loc .top {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 50% 50%;
+            color: var(--offwhite);
+        }
+
+        .discover .date-loc .top .info {
+            text-align: center;
+            padding-bottom: 1rem;
+
+            display: flex;
+
+        }
+
+        .discover .date-loc .top .info span {
+            padding: 0;
+            margin: 0;
+            animation: fadein .5s linear forwards;
+        }
+
+        .discover .date-loc .top .info span#first-child {
+            border-right: 1px solid var(--headergrey);
+
+
+        }
+
+        .discover .date-loc .top .info:first-child span {
+            text-align: left;
+        }
+
+        .date-loc .top .name {
+
+            text-align: center;
+            padding: 1rem 0;
+            width: 100%;
+        }
+
+        .date-loc .bottom {
+            padding: 1rem 0;
+            border-top: 1px solid var(--headergrey);
+            width: 100%;
+        }
+
+        .date-loc .bottom input {
+            width: 100%;
+            padding: .6rem 1.5rem;
+            font-size: .85rem;
+            font-family: "averta";
+            border-radius: .4rem;
+            border: none;
+        }
+
+        .date-loc .bottom input::placeholder {
+            color: #aaa;
+        }
+
+        .discover .firstimg {
+            position: relative;
+        }
+
+      
+
+
+        .discover .slidable-bar {
+            padding: 0 1rem;
+            font-family: "averta";
+
+        }
+
+        .discover .slidable-bar .text h3 {
+            color: #0462de;
+            font-size: 1.15rem;
+
+        }
+
+        .discover .slidable-bar .text {
+            display: flex;
+            flex-direction: column;
+            animation: fadein .3s linear forwards;
+
+        }
+
+        .discover .slidable-bar .text p {
+            padding: 0;
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+
+
+
+        .discover .slidable-bar .sliders {
+            display: grid;
+            place-items: center;
+            margin-top: -2.5rem;
+        }
+
+
+        .sliders .slide-icons span {
+            padding: 0rem;
+            font-size: 4.2rem;
+        }
+
+      
+     
+
+
+        .discover .cat h3 {
+            font-size: 1.4rem;
+            color: var(--headergrey);
+            font-family: "averta";
+        }
+
+
+        .discover .cat .side-img {
+            width: 100%;
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 50% 50%;
+            animation: fadein 1.5s linear forwards;
+        }
+
+        .discover .cat .side-img .img {
+            position: relative;
+
+
+        }
+
+        .discover .cat .side-img .img img {
+            width: 100%;
+            height: 120%;
+            border-radius: .5rem;
+        }
+
+
+
+
+
+
+
+
+        .manager {}
+
+        .manager header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+        }
+
+        .manager header h:not(:last-child) {
+            cursor: pointer;
+        }
+
+        .manager header svg {
+            fill: var(--white);
+        }
+
+        .manager main {
+            margin-top: 4rem;
+        }
+
+        .manager main .manager-info {
+            padding: 1rem;
+            border: 1px solid var(--offwhite);
+            margin: 5rem 1rem;
+            animation: fadein .5s linear forwards;
+
+        }
+
+        .manager main .manager-info h3 span {
+            font-weight: 600;
+        }
+
+        .manager-info button {
+            font-size: 14px;
+            margin-top: 1rem;
+            padding: .5rem;
+            border-radius: .2rem;
+            border: none;
+            background-color: green;
+            color: var(--white);
+        }
+
+
+        .manager .tickets-info {
+            overflow-y: scroll;
+            height: 70vh;
+
+            display: flex;
+            flex-direction: column;
+            margin: 1rem;
+            border: 1px solid var(--offwhite);
+        }
+
+        .manager .title {
+            font-weight: 600;
+            font-size: 18px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--offwhite);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tickets-info .tkt {
+            padding: 1rem;
+            color: var(--white);
+            margin: .1rem 0;
+            animation: fadein .5s linear forwards;
+        }
+
+
+
+
+        .tkt .top {
+            color: var(--offwhite);
+            font-size: 13px;
+            margin-bottom: .5rem;
+            margin-left: .2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tkt .top small:last-child {
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tkt .main {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 70% 30%;
+        }
+
+        .tkt .main .left {
+            justify-content: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tkt .main .left h3 {
+            font-size: 14px;
+            padding: 0 .2rem;
+            text-transform: capitalize;
+        }
+
+        .tkt .main .right {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tkt .main .left button {
+            max-width: 6rem;
+            font-size: 14px;
+            padding: .5rem;
+            margin-top: 1rem;
+            border-radius: .2rem;
+            border: none;
+            background-color: green;
+            color: var(--white);
+        }
+
+        .tkt .main .right button {
+            margin: .5rem;
+            padding: .5rem;
+            border-radius: .2rem;
+            border: none;
+            font-size: 14px;
+        }
+
+        .tkt .main .right button:first-child {
+            background-color: var(--offwhite);
+            color: var(--zima-blue);
+        }
+
+        .tkt .main .right button:last-child {
+            background-color: #e32;
+            color: var(--white);
+        }
+
+        .tkt.active {
+            background: linear-gradient(125deg, rgb(1, 102, 1), rgb(68, 161, 68), rgb(117, 197, 117));
+            animation: fadein .3s linear forwards;
+        }
+
+        .tkt:not(.active) {
+            background: linear-gradient(125deg, rgb(150, 5, 5), rgb(180, 64, 56), rgb(231, 181, 177));
+            animation: fadein 1s linear forwards;
+        }
+
+        .manager .modal {
+            display: flex;
+            justify-content: center;
+
+            position: fixed;
+            z-index: 999;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            animation: fadein .3s linear forwards;
+        }
+
+        .manager .modal .modal-content {
+            background: var(--white);
+            padding: 1rem;
+            margin: 1rem;
+            width: 100%;
+            height: fit-content;
+            margin-top: 5rem;
+            max-width: 35rem;
+
+            border-radius: .5rem;
+        }
+
+        .modal-content .close-btn svg {
+            fill: #e32;
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .modal-content form {
+            overflow-y: scroll;
+            width: 100%;
+            height: fit-content;
+            max-height: 35rem;
+        }
+
+        .modal-content form .field {
+            margin: .5rem 0;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        form .field input,
+        form .field select {
+            font-size: 14px;
+            padding: .5rem;
+        }
+
+        form .field input {
+            width: 100%;
+        }
+
+        form .field.seat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form .field.seat .range {
+            display: flex;
+            align-items: center;
+        }
+
+        form .field.seat .range input {
+            width: 5.5rem;
+            font-weight: bold;
+        }
+
+        form .field.seat .range span {
+            padding: .5rem;
+        }
+
+        form .field.loc input:last-child {
+            width: 7rem;
+        }
+
+        .field button {
+            background-color: #0462de;
+            width: 100%;
+            padding: .5rem;
+            color: var(--white);
+            border: 1px solid transparent;
+            border-radius: .2rem;
+            margin-top: 0rem;
+            transition: all .3s ease;
+        }
+
+        .field button:hover {
+            color: #0462de;
+            border: 1px solid #0462de;
+            background-color: transparent;
+        }
+
+
+
+
+
+
+
+
+
+
+
+        .sell {
+            font-family: "averta";
+
+        }
+
+        .sell .top {
+            background-color: var(--headergrey);
+            padding: 2rem;
+            text-align: center;
+
+        }
+
+        .sell .main {
+            animation: fadein .3s linear forwards;
+        }
+
+        .sell .bottom .sell-t h3 {
+            background-color: rgb(45, 106, 215);
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            margin: 1rem;
+            border-radius: 0.2rem;
+            margin-top: -1.5rem;
+            text-align: center;
+            color: var(--white);
+            font-weight: 100;
+
+        }
+
+        .sell .bottom .bottom-body .bar {
+            border-bottom: 1px solid #eee;
+            display: flex;
+            padding: .5rem 0;
+            align-items: center;
+
+        }
+
+        .sell .bottom .bottom-body .bar p {
+            color: var(--headergrey);
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: bold;
+            font-size: .9rem;
+        }
+
+        .sell span svg {
+            width: 1rem;
+            fill: var(--headergrey);
+            height: 1rem;
+        }
+
+
+
+
+
+
+
+
+        .account {
+            font-family: "averta";
+            max-height: 90vh;
+            overflow-y: scroll !important;
+            background: var(--headergrey);
+
+        }
+
+        .account .heading {
+            text-align: center;
+            color: var(--white);
+            background-color: var(--headergrey);
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+
+        }
+
+        .account .heading h3 {
+            font-weight: 100;
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .account .header {
+            color: var(--white);
+            background-color: var(--headergrey);
+            margin-top: 1.5rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+
+
+        }
+
+        .account .header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+            margin-top: 1rem;
+        }
+
+        .account .header p {
+            font-size: 0.9rem;
+            color: var(--offwhite);
+            margin: 0;
+            margin-top: 0.2rem;
+        }
+
+        .account .main {
+            padding: 1rem;
+            background: var(--white);
+            animation: fadein .3s linear forwards;
+        }
+
+        .account .main .block {
+            display: flex;
+            color: var(--headergrey);
+            margin-top: .8rem;
+
+        }
+
+        .account .main .block .block-right {
+            display: flex;
+            padding: .5rem 0.5rem;
+            font-size: 0.9rem;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .account .main .block img {
+            width: 25px;
+            height: 19px;
+            margin-right: 0.5rem;
+        }
+
+        .account .main .block .block-right p {
+            align-items: center;
+        }
+
+        .account .main .block .block-right p:first-child {
+            display: flex;
+        }
+
+        #account-location,
+        #account-name,
+        #discover_location {
+            text-transform: capitalize;
+        }
+
+        #account-email {
+            text-transform: lowercase;
+        }
+
+        .account span svg {
+            width: 1rem;
+            fill: var(--headergrey);
+            height: 1rem;
+        }
+
+
+
+
+
+
+
+        .tkt-det {
+            position: absolute;
+            top: 100vh;
+            transition: all .3s ease;
+            background: var(--white);
+            width: 100%;
+            font-family: inherit;
+            z-index: 999;
+            display: none;
+        }
+
+        .tkt-det svg {
+            width: 2rem;
+            height: 2rem;
+            fill: var(--offwhite);
+        }
+
+        .tkt-det.change {
+            position: absolute;
+        }
+
+
+        .tkt-det header {
+            background-color: var(--headergrey);
+            display: flex;
+            position: fixed;
+            width: 100%;
+
+            justify-content: center;
+            color: var(--offwhite);
+            border-top: none;
+            position: relative;
+            align-items: center;
+        }
+
+        .tkt-det header .close-btn {
+            position: absolute;
+            top: .8rem;
+            left: 1rem;
+        }
+
+        .tkt-det header .header1 {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            background: transparent;
+            color: transparent;
+        }
+
+        .tkt-det header .header1 p {
+            padding-top: .5rem;
+        }
+
+        .tkt-det header .header2 {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9999;
+            background: var(--headergrey) !important;
+        }
+
+        .tkt-det header .header2 span {
+            position: absolute;
+            left: 1rem;
+        }
+
+        .tkt-det main {
+            padding: 1rem 0;
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+            max-height: 100vh;
+        }
+
+        .tkt-det main .infobox {
+            padding: 0 1rem;
+            color: var(--headergrey);
+            border-bottom: 1px solid var(--offwhite);
+        }
+
+        .tkt-det main .infobox p {
+            font-weight: 500;
+            font-size: .9rem;
+            margin-top: 0rem;
+            text-transform: capitalize;
+            color: var(--onyx);
+            padding-bottom: .5rem;
+        }
+
+        .tkt-det main .infobox h4 {
+            font-weight: 500;
+            font-size: .9rem;
+            padding: .5rem 0;
+            text-transform: capitalize;
+        }
+
+        .tkt-det .heading h3 {
+            font-size: .9rem;
+            color: var(--white);
+
+        }
+
+
+
+
+
+
+
+        .container .startup {
+            width: 100%;
+            height: 100vh;
+            background: rgb(30, 37, 45);
+            display: grid;
+            place-items: center;
+        }
+
+        .container .startup img.fakedisco {
+            animation: fadein .5s linear forwards;
+        }
+
+
+        .container .startup-disco {
+            width: 100%;
+            position: relative;
+            height: 100vh;
+        }
+
+
+        .startup-disco img {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .transfer {
+            font-family: 'Averta' !important;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, .25);
+            background-color: rgba(0, 0, 0, .25);
+            z-index: 9999999;
+            position: fixed;
+            top: 0;
+            display: none;
+            color: #333333;
+
+        }
+
+        b {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .transfer .block {
+            font-family: 'Averta' !important;
+            background: #fff;
+            width: 100vw;
+            height: 50vh;
+            position: fixed;
+            bottom: -50vh;
+            left: 0;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            animation: slidetup .15s ease forwards;
+            transition: all 1s ease;
+            display: none;
+        }
+
+        .transfer-header {
+            text-align: center;
+            font-size: .8rem;
+            font-weight: 600;
+            padding: .5rem;
+            border-bottom: 1px solid #cecece;
+        }
+
+        .bf-tk {
+            margin: .5rem 1rem;
+        }
+
+        .sec-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem;
+            font-size: .8rem;
+        }
+
+        .ticket-t-box {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 25% 25% 25% 25%;
+        }
+
+        .ticket-t-box .seat-box {
+            text-align: center;
+            background: #ffffff;
+            margin: 10px;
+            border-radius: .8rem;
+            box-shadow: 0 .5rem .5rem rgb(0, 0, 0, .45);
+
+        }
+
+        .seat-box-header {
+            background: var(--blue);
+            border-top-left-radius: .8rem;
+            border-top-right-radius: .8rem;
+            padding: .5rem;
+            font-size: .85rem;
+            color: #fff;
+
+        }
+
+        .round {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            border: 1px solid #cecece;
+            margin: 1rem .5rem;
+            cursor: pointer;
+        }
+
+        .circle.active {
+            background-color: var(--blue);
+        }
+
+        .stage-1-footer,
+        .stage-2-footer {
+            font-family: "Averta" !important;
+            display: flex;
+            font-weight: 600;
+            justify-content: space-between;
+            position: fixed;
+            bottom: 0;
+            padding: 1rem 1rem 2rem 1rem;
+            border-top: 1px solid #cecece;
+            font-size: .85rem;
+            width: 100%;
+            opacity: .5;
+            transition: all .3 ease;
+            z-index: 999;
+        }
+
+        .stage-1-footer span {
+            display: flex;
+            align-items: center;
+
+
+        }
+
+        .stage-1-footer span svg {
+            width: .85rem;
+            height: .85rem;
+            transform: rotate(180deg);
+            fill: var(--blue);
+        }
+
+        .stage-2-footer span svg {
+            width: .85rem;
+            height: .85rem;
+            fill: var(--blue);
+        }
+
+        .st-1-svgbar,
+        .st-2-svgbar {
+            color: var(--blue);
+        }
+
+        #stage-2 {
+            font-family: "Avenir" !important;
+            font-size: .85rem;
+            z-index: 999999;
+
+        }
+
+        #stage-2 .selected-sec-row {
+            display: flex;
+            flex-direction: column;
+            margin: 1rem;
+            color: #555;
+            font-weight: 400;
+
+        }
+
+        #stage-2 .funbact-a {
+            max-height: 20rem;
+            overflow-y: scroll;
+        }
+
+        #stage-2 .field {
+            width: 100%;
+            margin: .5rem 0;
+        }
+
+        #stage-2 .field input,
+        #stage-2 textarea {
+            padding: .5rem;
+            width: 100%;
+
+        }
+
+        .st-2-svgbar {
+            display: flex;
+            align-items: center;
+        }
+
+        .stage-2-footer {
+
+            background: #ffffff;
+            background-color: #ffffff;
+            border-top: 1px solid #cecece;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        #st-2-tf {
+            color: #ffffff;
+            background: var(--blue);
+            padding: .5rem;
+            border-radius: .2rem;
+            font-size: .8rem;
+            font-weight: 400;
+        }
+
+        #stage-2 .bf-tk .field textarea {
+            margin-bottom: 5rem;
+        }
+
+        @keyframes slidetup {
+            100% {
+                bottom: 0;
+            }
+        }
+
+        .false-overlay {
+            width: 100vw;
+            height: 50vh;
+            background: transparent;
+        }
+
+
+
+
+        .countdown-container {
+            display: inline-flex;
+            justify-content: center;
+        }
+
+        .time-box {
+            margin: 0 10px;
+            text-align: center;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 20px;
+            font-weight: 400;
+            color: black;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .time-box label {
+            font-size: 8px;
+            text-transform: uppercase;
+            color: black;
+            margin-top: 5px;
+            padding: 1px 4px;
+            border: 1px solid #cecece;
+        }
+
+        .time-box span.updated {
+            transform: scale(1.2);
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #28a745;
+        }
+        
+        
+        
+
+@font-face {
+    font-family: Averta;
+    src: url("../fonts/AvertaDemoPECuttedDemo-Regular.otf") format("opentype");
+}
+
+
+@font-face {
+    font-family: SanFrancisco;
+    src: url("../fonts/SFUIText-Light.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Avenir;
+    src: url("../fonts/Avenir.ttf");
+}
+*{
+    box-sizing: border-box;
+    margin:0;padding:0;
+}
+
+:root{
+    --blue:rgb(4, 98, 222);
+    --headergrey:rgb(32, 37, 44);
+    --text:#363949;
+    --white:#fffdfe;
+    --offwhite:#cecece;
+    --onyx:#888;
+    --dimonyx:#ddd;
+    --zima-blue: rgb(8, 108, 220);
+    --purple-que:rgb(110,39,109);
+}
+
+html, body {
+    font-family: "Avenir","SanFrancisco","Averta","Helvetica Neue",Helvetica,Arial,sans-serif;
+    background: var(--white);
+    overflow-x:hidden;    
+    margin:0;
+    padding:0;
+    scroll-behavior: smooth;
+    overflow-y: hidden !important;
+    
+
+
+}
+
+.container{
+    width:100%;
+    height:100vh;
+}
+
+header{
+    background-color: var(--headergrey);
+    color:var(--white);
+    display: flex;
+    position: relative;
+    padding:1rem;
+    
+}
+
+footer{
+    font-family: "Averta", Arial, Helvetica, sans-serif !important;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding:0.3rem 1rem 2rem 1rem;
+    position: fixed;
+    width:100%;
+    bottom:0rem;
+    border-top:1px solid var(--dimonyx);
+}
+
+footer span{
+    text-align: center;
+}
+
+footer span p {
+    color:var(--onyx);
+    font-size:.65rem;
+    margin-top:-.2rem;
+    text-transform: capitalize;
+    text-align: center;
+    
+}
+footer img{
+    width:30px;
+    height: 30px;
+}
+
+
+h3{
+    font-size:1rem;
+    font-weight:400;
+}
+
+
+
+@keyframes fadeout {
+    0%{
+        opacity:1;
+    }
+    100%{
+        opacity:0;
+        display:none;
+    }
+}
+@keyframes fadein {
+    0%{
+        opacity:0;
+    }
+    100%{
+        opacity:1;
+        
+    }
+}
+
+
+
+.container{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    
+}
+
+
+
+.close-btn{
+    cursor: pointer;
+}
+
+
+
+.events{
+    height:50vh;
+    
+}
+
+.events header{
+    justify-content: center;
+    position: fixed;
+    width: 100%;
+    z-index: 99;
+    top:0;
+    left:0;
+}
+
+.events header h3, .tickets header h3{
+    font-weight: 500;
+}
+.events header h3:last-child{
+    position: absolute;
+    right:1rem;
+}
+
+.events main{
+    -webkit-appearance: none;
+    margin:0;
+    padding:0;
+    margin:4.5rem .5rem 1rem .5rem;
+    
+    
+}
+.events .imgbox{
+    position: relative;
+    
+    height:13.8rem;
+    width:100%;
+    text-align: center;
+    color:var(--offwhite);
+    animation:fadein .3s linear forwards;
+}
+
+
+.events .imgbox .overlay {
+    height:13.8rem;
+    width:100%;
+    position: absolute;
+    top:0;
+    left:0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6), rgba(0, 0, 0));
+    
+}
+
+.events .imgbox .text-area{
+    position: absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    text-align: left;
+    padding:1rem;
+}
+
+.event-title{
+    font-size:1.2rem;
+    font-weight:500;
+}
+
+.event-timelocation{
+    font-size:14px;
+    font-weight:500;
+}
+
+#event-date, #event-location{
+    text-transform: capitalize;
+}
+
+.event-timelocation svg{
+    width:.3rem;
+    height:.3rem;
+    border-radius: 50%;
+    background-color: var(--white);
+
+    fill:var(--white);
+}
+
+.event-ticket-no{
+    font-size: 14px;
+    font-weight:lighter;
+}
+
+.text-area h4{
+    display: flex;
+    margin-top:.2rem;
+
+}
+
+.text-area h4 img{
+    width:1rem;
+    height:1rem;
+    margin-right:0.2rem;
+}
+
+.main-footer{
+    background-color: var(--purple-que);
+    color:var(--white);
+    margin:.5rem .5rem .5rem 0;
+    padding:1rem;
+    border-radius: .2rem;
+    position: fixed;
+    bottom:5rem;
+    font-family: "Averta", Arial, Helvetica, sans-serif !important;
+    animation:fadein 1s linear forwards;
+    display: none;
+}
+
+.main-footer .options-can{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top:1rem;
+    font-weight: 400;
+    font-size: 13px;
+}
+.main-footer h3{
+    width:85%;
+    font-size:13px;
+}
+
+.main-footer .options-can button{
+    
+    text-align: center;
+    -webkit-appearance:none;
+    -webkit-border-radius:0px;
+    border-radius: .2rem;
+    border:none;
+    font-size:13px;
+    font-weight: 500;
+    color:var(--blue);
+    background-color: var(--white);
+    display: flex;
+    align-items: center;
+    padding:0;
+    height:1.5rem;
+    margin:0;
+    padding:1rem;
+}
+.main-footer .options-can h3{
+    width:60%
+}
+
+
+.main-footer span.close-btn{
+    fill:var(--white);
+    position: absolute;
+    top:1rem;
+    right:1rem;
+}
+.main-footer .questions{
+    font-weight: bold;
+}
+
+.vanish{
+    animation:fadeout .3s linear forwards;
+}
+
+.appear{
+    display: block;
+    animation:fadein .5s linear forwards;
+}
+.appear-t{
+    display: inherit;
+    animation:fadein 1s linear forwards;
+}
+
+
+
+
+
+
+
+
+
+.tickets{
+    height: fit-content;
+    z-index:50;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: none;
+    transition: all.3s ease;
+    
+}
+
+.tickets header{
+    justify-content: center;
+    align-items:center;
+    position: fixed;
+    top:0;
+    width: 100%;
+    z-index: 99;
+    
+}
+
+
+.tickets header h3:first-child, .tickets header h3:last-child{
+    position: absolute;
+
+}
+
+.tickets header h3{
+    font-weight: 500;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tickets header h3:first-child{
+    left:1rem;
+}
+
+.tickets header h3:last-child{
+    right: 1rem;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.tickets header svg{
+    fill:var(--white);
+    margin-top:.2rem;
+    width:2.2rem;
+    height:2.2rem;
+}
+
+.tickets main{
+    margin-top:3.7rem;
+    background: var(--white);
+}
+
+.ticketbox{
+    display:grid;
+    grid-auto-flow: column;
+    grid-template-columns:100%;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    overflow-y: hidden;
+    margin-top:.3rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 10%;
+    justify-content: flex-start;
+}
+
+.ticketbox::-webkit-scrollbar{
+    display: none;
+  }
+
+.ticketbox .ticket{
+    padding: 0 2rem;
+    width:100vw;
+    scroll-snap-align: center;
+   
+}
+
+.ticket:first-child{
+    
+}
+.ticket:not(:first-child){
+    margin-left:-3rem;
+}
+
+
+
+.ticketbox .ticket .top{
+    background-color: rgba(2,87,196);
+    display: flex;
+    flex-direction: column;
+    border-top-right-radius: .5rem;
+    border-top-left-radius: .5rem;
+    color:var(--white);
+    
+}
+.ticketbox .ticket .seller{
+    text-align: center;
+    padding:.5rem;
+}
+
+.seller h3{
+    font-size: 16px;
+}
+h4.mini{
+    font-weight: 100;
+    font-size: 14px;
+}
+
+h2.big{
+    font-weight: 500;
+    font-size: 1.3rem;
+}
+.ticketbox .ticket .top .seatinfo{
+    background-color: #0462de;
+    display: flex;
+    justify-content: space-between;
+    padding:1.5rem 2rem;
+    text-align: center;
+}
+.ticketbox .ticket .top .seatinfo .s-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.ticketbox .ticket .mid{
+    position: relative;
+    text-align: center;
+    width:100%;
+    text-align: center;
+}
+
+.mid img{
+    height: 13.8rem;
+    width:18.8rem;
+    text-align: center;
+    padding-left:.7rem;
+    
+}
+.mid .overlay{
+    height:13.8rem;
+    width:18.8rem;
+    width:100%;
+    position: absolute;
+    top:0;
+    left:0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6), rgba(0, 0, 0));   
+}
+
+.mid .text-area{
+    color:var(--white);
+    position: absolute;
+    bottom:.5rem;
+    left:0;
+    text-align: center;
+    width:100%;
+}
+
+.mid .title{
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.mid .sub span{
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: clip;
+
+}
+
+.mid .sub{
+    padding: .2rem .5rem;
+}
+
+.sub svg{
+    width:.1rem;
+    height:.1rem;
+    border-radius: 50%;
+    background-color: var(--white);
+    fill:var(--white);
+}
+
+.ticket .bottom{
+    display: flex;
+    flex-direction: column;
+    border:1px solid var(--offwhite);
+    margin-top:-.5rem;
+    border-top:none;
+   
+}
+
+.ticket .bottom .other{
+    padding:2rem .5rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+}
+.bottom .buttonbox{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bottom .buttonbox img{
+    width:1.5rem;
+    height:100%;
+    margin:.5rem;
+    
+    
+}
+
+.bottom .buttonbox button{
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:.2rem 1rem;
+    border-radius: .5rem;
+    margin-top:-.5rem;
+    background-color: rgb(28,28,30);
+    color:var(--white);
+}
+
+.bottom .barcodebox {
+    display:flex;
+    justify-content: space-between;
+    padding:2rem 3rem;
+    color: var(--zima-blue);
+}
+.barcodebox h4{
+    font-weight:600;
+    font-size:14px;
+}
+.ticket .color-bottom{
+    background: rgb(2, 87, 194);
+    height:2rem;
+    width:100%;
+    border-bottom-left-radius: .8rem;
+    border-bottom-right-radius: .8rem;
+    
+}
+
+.tickets main .mid-dots{
+    display: flex;
+    justify-content: center;
+    margin:1rem;
+}
+
+.mid-dots .dots span svg{
+    fill:var(--offwhite);
+    width:.5rem;height:.5rem;
+    background-color: var(--offwhite);
+    border-radius: 50%;
+    margin:0 .15rem;
+}
+
+.mid-dots .dots span svg.active{
+    fill:var(--onyx);
+    background-color: var(--onyx);
+}
+
+
+.tickets .tf-sell{
+    display: flex;
+    justify-content: space-between;
+    padding:0rem;
+    margin:0 1rem;
+}
+
+.tf-sell button{
+    -webkit-appearance:none;
+    padding:1rem auto;
+    width:50%;
+    height: 3rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    border-radius: .5rem;
+    margin:0 .5rem;
+    border:none;
+}
+
+.tf-sell button:first-child{
+    background-color:var(--zima-blue);
+}
+.tf-sell button:last-child{
+    background-color: var(--offwhite);
+}
+
+.tickets .mapbox{
+    position: relative;
+    margin-top:2rem;
+}
+
+.mapbox .map img{
+    width:100%;
+}
+
+.mapbox .map-text{
+    position: absolute;
+    top:1rem; 
+    left:1rem;
+}
+
+.map-text h3{
+    font-size: 1.5rem;
+    color:rgb(85,83,61);
+    font-weight:500;
+    text-transform: capitalize;
+}
+
+.discover .top-header{
+    background: var(--headergrey);
+    color:#fefefe;
+    font-size:1.2rem;
+    font-family: "Averta";
+    padding-bottom:2rem;
+}
+
+.discover .top-header .header{
+    display:flex;
+    justify-content: center;
+   
+
+}
+
+.discover .heading{
+    padding:1rem 0;
+    font-weight: 600;
+}
+
+.discover .top-header .header .logoname img{
+    width:110px;
+    padding:.8rem 0;
+    text-align: center;
+}
+
+.discover .flag{
+  position: absolute;
+  right:1rem;
+  
+}
+
+.discover .flag img{
+    width:40px;
+    height:40px;
+    border-radius: 50%;
+}
+
+.discover .date-loc {
+    background-color: rgb(41,50,55);
+    margin:0 1rem;
+
+    
+    padding:1rem;
+    font-size:.9rem;
+    height:8rem;
+    border-radius: .3rem;
+    animation: fadein .5s linear forwards;
+}
+
+
+.discover .date-loc .top{
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 50% 50%;
+    color:var(--offwhite);
+}
+
+.discover .date-loc .top .info{
+    text-align: center;
+    padding-bottom:1rem;
+    
+    display: flex;
+    
+}
+
+.discover .date-loc .top .info span {
+    padding:0;
+    margin:0;
+    animation: fadein .5s linear forwards;
+}
+.discover .date-loc .top .info span#first-child{
+    border-right:1px solid var(--headergrey);
+    
+    
+}
+.discover .date-loc .top .info:first-child span{
+    text-align: left;
+}
+.date-loc .top .name{
+   
+    text-align: center;
+    padding:1rem 0;
+    width:100%;
+}
+.date-loc .bottom {
+    padding:1rem 0;
+    border-top:1px solid var(--headergrey);
+    width:100%;
+}
+.date-loc .bottom input{
+    width:100%;
+    padding:.6rem 1.5rem;
+    font-size:.85rem;
+    font-family: "averta";
+    border-radius: .4rem;
+    border:none;
+}
+
+.date-loc .bottom input::placeholder{
+    color:#aaa;
+}
+
+.discover .firstimg{
+    position: relative;
+}
+
+
+
+
+.discover .slidable-bar{
+    padding:0 1rem;
+    font-family: "averta";
+    
+}
+
+.discover .slidable-bar .text h3{
+    color:#0462de;
+    font-size: 1.15rem;
+    
+}
+
+.discover .slidable-bar .text{
+    display:flex;
+    flex-direction: column;
+    animation: fadein .3s linear forwards;
+    
+}
+
+.discover .slidable-bar .text p{
+    padding:0;
+    margin:0;
+    font-size:1rem;
+    color:var(--text);
+    font-weight: 400;
+}
+
+
+
+
+.discover .slidable-bar .sliders{
+    display: grid;
+    place-items: center;
+    margin-top:-2.5rem;
+}
+
+
+.sliders .slide-icons span{
+    padding:0rem;
+    font-size:4.2rem;
+}
+
+.discover .cat{
+    width:100%;
+    margin-top:3rem;
+    position: relative;
+}
+
+
+
+.discover .cat h3{
+    font-size:1.4rem;
+    color:var(--headergrey);
+    font-family: "averta";
+}
+
+
+.discover .cat .side-img{
+    width:100%;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 50% 50%;
+    animation: fadein 1.5s linear forwards;
+}
+
+.discover .cat .side-img .img{
+    position: relative;
+    
+    
+}
+
+.discover .cat .side-img .img img{
+    width:100%;
+    height:120%;
+    border-radius: .5rem;
+}
+
+
+
+.manager{
+
+}
+
+.manager header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top:0;
+    width:100%;
+    z-index: 99;
+}
+
+.manager header h:not(:last-child){
+    cursor: pointer;
+}
+
+.manager header svg{
+    fill:var(--white);
+}
+
+.manager main{
+    margin-top:4rem;
+}
+.manager main .manager-info{
+    padding:1rem;
+    border:1px solid var(--offwhite);
+    margin:5rem 1rem;    
+    animation: fadein .5s linear forwards;
+
+}
+.manager main .manager-info h3 span{
+    font-weight: 600;
+}
+.manager-info button{
+    font-size:14px;
+    margin-top:1rem;
+    padding:.5rem;
+    border-radius: .2rem;
+    border:none;
+    background-color: green;
+    color:var(--white);
+}
+
+
+.manager .tickets-info{
+    overflow-y: scroll;
+    height:70vh;
+    
+    display:flex;
+    flex-direction: column;
+    margin:1rem;border:1px solid var(--offwhite);
+}
+.manager .title{
+    font-weight:600;
+    font-size:18px;
+    padding:1rem;
+    margin-bottom:1rem;
+    border-bottom:1px solid var(--offwhite);
+    display: flex;
+    justify-content: space-between;
+}
+
+.tickets-info .tkt{
+    padding:1rem;
+    color: var(--white);
+    margin:.1rem 0;
+    animation: fadein .5s linear forwards;
+}
+
+
+
+
+.tkt .top{
+    color: var(--offwhite);
+    font-size: 13px;
+    margin-bottom:.5rem;
+    margin-left: .2rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tkt .top small:last-child{
+    color:var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+.tkt .main{
+    display:grid;
+    grid-auto-flow: column;
+    grid-template-columns: 70% 30%;
+}
+.tkt .main .left{
+    justify-content: center;
+    display:flex;flex-direction: column;
+}
+
+.tkt .main .left h3{
+    font-size: 14px;
+    padding:0 .2rem;
+    text-transform: capitalize;
+}
+
+.tkt .main .right{
+    display: flex;
+    flex-direction: column;
+}
+
+.tkt .main .left button{
+    max-width:6rem;
+    font-size:14px;
+    padding:.5rem;
+    margin-top:1rem;
+    border-radius: .2rem;
+    border: none;
+    background-color: green;
+    color:var(--white);
+}
+
+.tkt .main .right button{
+    margin:.5rem;
+    padding:.5rem;
+    border-radius: .2rem;
+    border:none;
+    font-size:14px;
+}
+
+.tkt .main .right button:first-child{
+    background-color: var(--offwhite);
+    color:var(--zima-blue);
+}
+.tkt .main .right button:last-child{
+    background-color: #e32;
+    color:var(--white);
+}
+
+.tkt.active{
+    background: linear-gradient(125deg, rgb(1, 102, 1), rgb(68, 161, 68),rgb(117, 197, 117));
+    animation: fadein .3s linear forwards;
+}
+.tkt:not(.active){
+    background: linear-gradient(125deg, rgb(150, 5, 5), rgb(180, 64, 56),rgb(231, 181, 177));
+    animation: fadein 1s linear forwards;
+}
+
+.manager .modal{
+    display: flex;
+    justify-content: center;
+    
+    position: fixed;
+    z-index:999;
+    width:100vw;
+    height:100vh;
+    top:0;
+    left:0;
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: fadein .3s linear forwards;
+}
+
+.manager .modal .modal-content{
+    background:var(--white);
+    padding:1rem;
+    margin:1rem;
+    width:100%;
+    height:fit-content;
+    margin-top:5rem;
+    max-width:35rem;
+    
+    border-radius: .5rem;
+}
+.modal-content .close-btn svg{
+    fill:#e32;
+    width:2rem;
+    height:2rem;
+}
+
+.modal-content form{
+    overflow-y: scroll;
+    width:100%;
+    height: fit-content;
+    max-height:35rem;
+}
+
+.modal-content form .field{
+    margin:.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    width:100%;
+}
+
+input, select{
+    font-family: inherit;
+}
+
+form .field input, form .field select{
+    font-size:14px;
+    padding:.5rem;
+}
+
+form .field input{
+    width:100%;
+}
+form .field.seat{
+    display: flex;
+    flex-direction: column;
+}
+form .field.seat .range{
+    display: flex;
+    align-items: center;
+}
+
+form .field.seat .range input{
+    width:5.5rem;
+    font-weight: bold;
+}
+form .field.seat .range span{
+    padding: .5rem;
+}
+
+form .field.loc input:last-child{
+    width:7rem;
+}
+
+.field button{
+    background-color: #0462de;
+    width:100%;
+    padding:.5rem;
+    color:var(--white);
+    border:1px solid transparent;
+    border-radius: .2rem;
+    margin-top: 0rem;
+    transition: all .3s ease;
+}
+
+.field button:hover{
+    color:#0462de;
+    border:1px solid #0462de;
+    background-color: transparent;
+}
+
+
+
+
+
+
+
+
+
+
+
+.sell {
+    font-family: "averta";
+    
+  }
+  
+  .sell .top {
+    background-color: var(--headergrey);
+    padding: 2rem;
+    text-align: center;
+    
+  }
+
+  .sell .main{
+    animation: fadein .3s linear forwards;
+  }
+  
+  .sell .bottom .sell-t h3 {
+    background-color: rgb(45, 106, 215);
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    margin: 1rem;
+    border-radius: 0.2rem;
+    margin-top: -1.5rem;
+    text-align: center;
+    color:var(--white);
+    font-weight:100;
+    
+  }
+  
+  .sell .bottom .bottom-body .bar {
+      border-bottom:1px solid #eee;
+      display:flex;
+      padding:.5rem 0;
+      align-items: center;
+      
+  }
+  .sell .bottom .bottom-body .bar p{
+      color:var(--headergrey);
+      display: flex;
+      justify-content: space-between;
+      width:100%;
+      font-weight: bold;
+      font-size:.9rem;
+  }
+  
+.sell span svg {
+    width:1rem;
+    fill:var(--headergrey);
+    height:1rem;
+}
+
+
+
+
+
+
+
+
+.account {
+    font-family: "averta";
+    max-height: 90vh;
+    overflow-y: scroll !important;
+    background: var(--headergrey);
+    
+  }
+  
+  .account .heading {
+    text-align: center;
+    color: var(--white);
+    background-color: var(--headergrey);
+    padding: 1rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+    
+  }
+  
+  .account .heading h3 {
+    font-weight: 100;
+    margin: 0;
+    font-size: 18px;
+  }
+  
+  .account .header {
+    color: var(--white);
+    background-color: var(--headergrey);
+    margin-top: 1.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    
+    
+  }
+  
+  .account .header h3 {
+    font-size: 1.3rem;
+    margin: 0;
+    margin-top: 1rem;
+  }
+  .account .header p {
+    font-size: 0.9rem;
+    color: var(--offwhite);
+    margin: 0;
+    margin-top: 0.2rem;
+  }
+  
+  .account .main {
+    padding: 1rem;
+    background: var(--white);
+    animation: fadein .3s linear forwards;
+  }
+  
+  .account .main .block {
+    display: flex;
+    color: var(--headergrey);
+    margin-top: .8rem;
+    
+  }
+  .account .main .block .block-right {
+    display: flex;
+    padding: .5rem 0.5rem;
+    font-size: 0.9rem;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .account .main .block img {
+    width: 25px;
+    height: 19px;
+    margin-right: 0.5rem;
+  }
+  
+  .account .main .block .block-right p {
+    align-items: center;
+  }
+  
+.account .main .block .block-right p:first-child{
+    display:flex;
+  }
+
+  #account-location, #account-name, #discover_location{
+    text-transform: capitalize;
+  }
+  #account-email{
+    text-transform: lowercase;
+  }
+
+  .account span svg {
+    width:1rem;
+    fill:var(--headergrey);
+    height:1rem;
+}
+
+
+
+
+
+
+
+.tkt-det{
+    position: absolute;
+    top:100vh;
+    transition: all .3s ease;
+    background: var(--white);
+    width:100%;
+    font-family: inherit;
+    z-index: 999;
+}
+
+.tkt-det svg {
+    width:2rem;
+    height:2rem;
+    fill:var(--offwhite);
+}
+
+.tkt-det.change{
+    position: absolute;
+}
+
+
+.tkt-det header {
+    background-color: var(--headergrey);
+    display: flex;
+    position: fixed;
+    width:100%;
+
+    justify-content: center;
+    color:var(--offwhite);
+    border-top:none; 
+    position: relative;
+    align-items: center;
+}
+
+.tkt-det header .close-btn{
+    position: absolute;
+    top:.8rem;
+    left:1rem;
+}
+
+.tkt-det header .header1 {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+    background:transparent;
+    color:transparent;
+}
+
+.tkt-det header .header1 p {
+    padding-top:.5rem;
+}
+
+.tkt-det header .header2 {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index:9999;
+    background: var(--headergrey) !important;
+}
+
+.tkt-det header .header2 span{
+    position: absolute;
+    left:1rem;
+}
+
+.tkt-det main{
+   padding:1rem 0;
+   overflow-y: scroll;
+   scroll-behavior: smooth;
+   max-height:100vh;
+}
+
+.tkt-det main .infobox {
+    padding:0 1rem;
+    color:var(--headergrey);
+    border-bottom:1px solid var(--offwhite);
+}
+.tkt-det main .infobox p{
+    font-weight: 500;
+    font-size:.9rem;
+    margin-top:0rem;
+    text-transform: capitalize;
+    color:var(--onyx);
+    padding-bottom:.5rem;
+}
+.tkt-det main .infobox h4{
+    font-weight: 500;
+    font-size: .9rem;
+    padding:.5rem 0;
+    text-transform: capitalize;
+}
+
+.tkt-det .heading h3{
+    font-size:.9rem;
+    color:var(--white);
+    
+}
+
+
+
+
+
+
+
+.container .startup{
+    width:100%;
+    height:100vh;
+    background: rgb(30,37,45);
+    display: grid;
+    place-items: center;
+}
+
+.container .startup img.fakedisco{
+    animation: fadein .5s linear forwards;
+}
+
+
+.container .startup-disco{
+    width:100%;
+    position: relative;
+    height: 100vh;
+}
+
+
+.startup-disco img{
+    width:100%;
+    height:100vh;
+}
+
+        
+          .imgbox img {
+            height: 200rem;
+            width: 18.8rem;
+            margin-top: 0rem;
+        }
+        
+        img#e-image {
+    margin-top: -10px;
+    height: 230px;
+    width:372px;
+}
+
+div[for="top-bar2"] {
+    background-color: #004de7;
+    height: 51px;
+    width: 396px;
+    position: relative;
+    color: #fff;
+    margin-top: -20px;
+    margin-left: -11px;
+    text-align: center;
+    padding: 10px;
+    grid-gap: 15px;
+    grid-template-columns: 1fr 1fr;
+    display: grid
+;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: -13px;
+}
+
+.events .imgbox {
+    position: relative;
+    height: 13.8rem;
+    width: 100%;
+    margin-top: 36px;
+    text-align: center;
+    color: var(--offwhite);
+    animation: fadein .3s linear forwards;
+}
+
+.events .imgbox {
+    position: relative;
+    height: 13.8rem;
+    width: 100%;
+    margin-top: 8px;
+    text-align: center;
+    color: var(--offwhite);
+    animation: fadein .3s linear forwards;
+}
+
+.cat .resize {
+    position: relative;
+    max-width: none;
+    max-height: none;
+}
+
+
+.discover .cat {
+    width: 100%;
+    margin-top: 3rem;
+    position: relative;
+}
+
+.cat img {
+    width: 405px;
+    margin-left: -25px;
+    margin-top: -23px;
+}
+
+.cat .resize {
+    position: relative;
+}
+
+.date-loc .bottom {
+    padding:1rem 0;
+    1px solid rgb(255 253 254)
+    margin-top: 22px;
+    width:100%;
+}
+
+.tickets {
+    height: fit-content;
+    z-index: 0;
+    margin-top: -339px;
+    overflow-x:hidden;
+    
+    overflow-y: scroll !important;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: none;
+    transition: all .3s ease;
+}
+
+
+.mid .overlay {
+    height: 11.8rem;
+    width: 18.8rem;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6), rgba(0, 0, 0));
+}
+
+
+
+.ticketbox .ticket .mid {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    height: 198px;
+    text-align: center;
+}
+
+
+.ticket .bottom .other {
+    padding: 1rem .5rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.ticketbox .ticket .top {
+    background-color: rgb(0 77 227);
+    display: flex
+;
+    flex-direction: column;
+    border-top-right-radius: .5rem;
+    border-top-left-radius: .5rem;
+    color: var(--white);
+}
+
+.ticketbox .ticket .top .seatinfo {
+    background-color: #004de3;
+    display: flex
+;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    text-align: center;
+}
+
+.tf-sell button:last-child {
+    background-color: #004de3;
+}
+
+.tf-sell button:first-child {
+    background-color: rgb(0 77 227);
+}
+
+.bottom .barcodebox {
+    display: flex
+;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+    color: rgb(0 77 227);
+}
+
+header {
+    background-color: rgb(18 18 18);
+    color: var(--white);
+    display: flex
+;
+    position: relative;
+    padding: 1rem;
+}
+
+.container .startup {
+    width: 100%;
+    height: 100vh;
+    background: rgb(18, 18, 18);
+    display: grid
+;
+    place-items: center;
+}
+
+.account .header {
+    color: var(--white);
+    background-color: rgb(18 18 18);
+    margin-top: 1.5rem;
+    padding: 1rem;
+    display: flex
+;
+    flex-direction: column;
+}
+
+.ticket .bottom .other {
+    padding: 1rem
+0px
+ .5rem;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+
+.account .heading {
+    text-align: center;
+    color: var(--white);
+    background-color: rgb(18 18 18);
+    padding: 1rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+}
+
+.sell .top {
+    background-color: rgb(18 18 18);
+    padding: 2rem;
+    text-align: center;
+}
+
+.tkt-det header {
+    background-color: rgb(18 18 18);
+    display: flex
+;
+    position: fixed;
+    width: 100%;
+    justify-content: center;
+    color: var(--offwhite);
+    border-top: none;
+    position: relative;
+    align-items: center;
+}
+
+.tkt-det header .header2 {
+    display: flex
+;
+    justify-content: center;
+    position: relative;
+    z-index: 9999;
+    background: rgb(18 18 18) !important;
+}
+
+
+svg#dot2 {
+    fill: rgb(18 18 18);
+    width: .5rem;
+    height: .5rem;
+    background-color: rgb(18 18 18);
+    border-radius: 50%;
+    margin: 0 .15rem;
+}
+
+
+
+.tf-sell button:last-child {
+    background-color: #b5b8bd96;
+}
+
+.account {
+    font-family: "averta";
+    max-height: 90vh;
+    overflow-y: scroll !important;
+    background: rgb(255 253 254);
+    overscroll-behavior: none;
+}
+
+
+    </style>
+ 
+
+</head>
+
+<body style="background: rgb(18, 18, 18);font-family: averta_regular, sans-serif;">
+    <section class="container">
+        <section class="startup">
+           <img src="css/image/newip.png" alt="" id="screendisco" style="
+    height: 115px;
+    width: 72px;
+">
+        </section>
+        <section class="startup-disco" style="display: none;">
+            <img src="css/image/fakedisco.png" alt="" id="screendisco">
+        </section>
+        <section class="discover" style="display: none;">
+           <div class="top-header" style="
+    background: rgb(18 18 18);
+    color: #fefefe;
+    font-size: 1.2rem;
+    font-family: &quot;Averta&quot;;
+    padding-bottom: 2rem;
+">
+                <div class="header">
+
+                    <div class="logoname"><img src="css/image/ticketmaster-5-logo-black-and-white2.png" alt=""></div>
+                    <div class="flag"><img src="css/image/new.png" alt=""></div>
+                </div>
+
+               
+                    
+                    <div class="firstimg">
+              <img src="css/image/tri.jpg" alt="" style="width: 100%;height: 100%;width: 400px;max-height: 18rem;animation: fadein .5s linear forwards;">
+            </div>
+                    
+                  
+                        <div class="info">
+  <span class="name" id="first-child" style="display: none;">
+    <img src="https://ticketmaster.giddhub.net/t/adan/css/image/cal.jpeg" alt="" style="width:19px;">
+    <span class="" id="discover_location"></span>&nbsp;&nbsp;
+    <img src="https://ticketmaster.giddhub.net/t/adan/css/image/x.jpeg" alt="" style="width:19px;">
+  </span>
+</div>
+
+
+
+                    
+                </div>
+            </div>
+
+            <div class="firstimg">
+              <img src="css/image/yu.png" alt="" style="width: 100%;height: 100%;width: 400px;max-height: 18rem;animation: fadein .5s linear forwards;">
+            </div>
+            
+            <div class="cat">
+                <div class="resize">
+                    <img src="css/image/down.png" alt="" style="
+    width: 405px;
+    margin-left: -7px;
+    margin-top: -23px;
+">
+
+                </div>
+            </div>
+
+            <footer>
+                <span style="display:flex; flex-direction:column;">
+                    <i><img src="css/image/discover_blue.png" alt="" style="padding-top:.2rem;"></i>
+                    <p style="color:var(--blue)">Discover</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_manager()">
+                    <i><img src="css/image/for_you_grey.png" alt=""></i>
+                    <p>For You</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_event()">
+                    <i><img src="css/image/grey_event.png" alt=""></i>
+                    <p>My events</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_sell()">
+                    <i><img src="css/image/sell_grey.png" alt=""></i>
+                    <p>Sell</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_account()">
+                    <i><img src="css/image/account_grey.png" alt=""></i>
+                    <p>My Account</p>
+                </span>
+            </footer>
+        </section>
+
+        <section class="manager" style="display: none;">
+
+            <div class="modal" id="add-modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="document.querySelector('#add-modal').style.display='none';"><svg
+                            xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24">
+                            <path d="M0 0h24v24H0z" fill="none"></path>
+                            <path
+                                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                            </path>
+                        </svg></span>
+                    <h2 class="modal-title">Add Event</h2>
+                    <form action="">
+                        <div class="field">
+                            <input type="text" id="stad_name_tkt" placeholder="Stadium name (e.g: MetLife Stadium)">
+                        </div>
+                        <div class="field loc">
+                            <input type="text" id="stad_city_tkt" placeholder="Stadium city (e.g: Inglewood)">
+                            <input type="text" id="stad_state_tkt" placeholder="State (e.g:CA)">
+                        </div>
+                        <div class="field">
+
+                        </div>
+                        <div class="field">
+                            <select name="" id="week_day_tkt">
+                                <option value="" selected="" disabled="">Day of week</option>
+                                <option value="Sun">Sun</option>
+                                <option value="Mon">Mon</option>
+                                <option value="Tue">Tue</option>
+                                <option value="Wed">Wed</option>
+                                <option value="Thu">Thu</option>
+                                <option value="Fri">Fri</option>
+                                <option value="Sat">Sat</option>
+                            </select>
+                            <select name="" id="month_tkt">
+                                <option value="" selected="" disabled="">Month</option>
+                            </select>
+                            <select name="" id="day_tkt">
+                                <option value="" selected="" disabled="">Day</option>
+                            </select>
+                            <input type="hidden" name="" id="year">
+                            <select name="" id="year_tkt">
+                                <option value="" selected="" disabled="">Year</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <input type="text" id="time_tkt" placeholder="Time (e.g: 6:30PM)">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="section_tkt" placeholder="Section">
+                            <input type="text" id="row_tkt" placeholder="Row">
+                        </div>
+                        <div class="field seat">
+                            <h3>Seat Range</h3>
+                            <div class="range">
+                                <input autocomplete="off" type="number" inputmode="numeric" id="seat_from_tkt"
+                                    placeholder="1 (default)" min="1">
+                                <span>to</span>
+                                <input type="number" inputmode="numeric" id="seat_to_tkt" placeholder="4 (default)"
+                                    min="1">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <input type="text" id="barcode_tkt" placeholder="Barcode number">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="type_tkt" placeholder="Ticket Type (default:Verified Fan Offer)">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="others_tkt"
+                                placeholder="Additional ticket Info e.g(100 Level, Section 232, e.t.c)">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="purchase_tkt"
+                                placeholder="purchase date (default:Tue, July 25 2023 - 11:07AM)">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="entry_tkt"
+                                placeholder="Entry info (e.g: Entry Gate 1, verizon gate e.t.c, )">
+                        </div>
+                        <div class="field">
+                            <button type="button" onclick="addEvent()">Add Event</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <header>
+                <h3><span class="close-btn" onclick="switch_to_discover()"><svg xmlns="http://www.w3.org/2000/svg"
+                            height="24" viewBox="0 0 24 24" width="24">
+                            <path d="M0 0h24v24H0z" fill="none"></path>
+                            <path
+                                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                            </path>
+                        </svg></span></h3>
+                <h3>Manager</h3>
+                <h3 onclick="document.querySelector('#add-modal').style.display='';">Add Event</h3>
+            </header>
+            <main>
+                <div class="manager-info">
+                    <h3>Name: <span id="manager-name" contenteditable="true">Adan lee</span></h3>
+                    <h3>Email: <span id="manager-email" contenteditable="true">adan@gmail.com</span></h3>
+                    <h3>Location: <span id="manager-location" contenteditable="true">Los Angeles, La</span></h3>
+                    <button type="button" onclick="updateManagerInfo();">Update</button>
+                </div>
+                <div class="errormessage">
+                    <input type="text" id="err-msg"
+                        placeholder="Enter an error message to show when transferring tickets"
+                        style="width:100%;margin:.5rem;padding:.5rem;">
+                    <button type="button" onclick="setErrorMessage(document.getElementById('err-msg').value)"
+                        style="margin:1rem;width:8rem;padding:.5rem;color:#fff;background:#ff7782;border:none;border-radius:.5rem">SET
+                        ERROR MESSAGE. </button>
+
+
+                </div>
+                <div style="max-height:8rem;border:2px solid #888;overflow-x:scroll;display:flex;">
+                    <button type="button" onclick="enableCustomTicket(1)"
+                        style="margin:1rem;width:8rem;padding:.5rem;color:#fff;background:orange;border:none;border-radius:.5rem">Custom
+                        Ticket 1</button>
+
+                </div>
+
+                <h3 class="title"><span>My Events (<span id="no_events"></span>)</span></h3>
+                <div class="tickets-info" id="manager-tkt"
+                    style="overflow-y:scroll;max-height:20rem;padding-bottom:10rem;">
+
+                    <div class="tkt">
+                        <div class="top">
+                            <small>NOT ACTIVE</small>
+                        </div>
+                        <div class="main">
+                            <div class="left">
+                                <h3>Sat, Aug 5 2023.</h3>
+                                <h3>Empower stadium at mile high</h3>
+                                <h3>Sec 231, Row 13, Seat 2 to 5</h3>
+                                <button type="button">Set Active</button>
+                            </div>
+                            <div class="right">
+                                <button type="button">Edit</button>
+                                <button type="button">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </section>
+
+        <section class="events" style="display: none;">
+            <header>
+                <h3>My Events</h3>
+                <h3><img src="css/image/new.png" alt="" style="
+    height: -23px;
+    width: 40px;
+    margin-bottom: -16px;
+    margin-top: -23px;
+    position: unset;
+"></h3>
+                <h3>Help</h3>
+            </header>
+            
+            
+            
+            <main>
+                
+                
+               <div for="top-bar2" style="
+">
+         <div style="">
+           UPCOMING&nbsp;(1)
+        </div>
+         <div style="color: darkgrey;">
+             PAST&nbsp;(0)
+        </div>
+    </div>
+    
+    <img src="css/image/path.png" alt="img" class="path" style="
+    img.path {
+    height: 6px;
+};
+    height: 11px;
+    width: 470px;
+    margin-left: -33px;
+  ">
+                
+                
+                <div class="imgbox" onclick="showTickets()">
+                    <img src="css/image/wap.png" alt="css/image/wap.png" id="e-image">
+                    <div class="overlay"></div>
+                    <div class="text-area">
+                        <h2 class="event-title">Stray Kids World Tour [dominATE SEATTLE]</h2>
+                        <h3 class="event-timelocation"><span id="event-date"></span><svg
+                                xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48">
+                                <path
+                                    d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z">
+                                </path>
+                            </svg> <span class="event-location" id="event-location"></span></h3>
+                        <h4 class="event-ticket-no"><img src="css/image/tickets-1.png" alt=""> <span
+                                id="no_of_tickets"></span></h4>
+                    </div>
+                </div>
+
+                <div class="main-footer">
+                    <span class="close-btn" onclick="removeNoti();" ontouchstart="removeNoti();"><svg
+                            xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24">
+                            <path d="M0 0h24v24H0z" fill="none"></path>
+                            <path
+                                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                            </path>
+                        </svg></span>
+                    <h3 class="questions">
+                        Questions Regarding Your Event's Refund or Credit Eligibility?
+                    </h3>
+                    <div class="options-can">
+                        <h3>Options can be accessed in your account via your browser</h3>
+                        <button class="button" onclick="window.location.href='https://ticketmaster.com'">Open
+                            Browser</button>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_discover()">
+                    <i><img src="css/image/discover_grey.png" alt="" style="padding-top:.2rem;"></i>
+                    <p>Discover</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_manager()">
+                    <i><img src="css/image/for_you_grey.png" alt=""></i>
+                    <p>For You</p>
+                </span>
+                <span style="display:flex; flex-direction:column;">
+                    <i><img src="css/image/events.png" alt=""></i>
+                    <p style="color:var(--blue)">My events</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_sell()">
+                    <i><img src="css/image/sell_grey.png" alt=""></i>
+                    <p>Sell</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_account()">
+                    <i><img src="css/image/account_grey.png" alt=""></i>
+                    <p>My Account</p>
+                </span>
+            </footer>
+        </section>
+
+        <section class="tickets" style="display: none; margin-top: 100vh;">
+            
+        
+            
+            <header>
+                <h3><span class="close-btn" onclick="hideTickets()"><svg xmlns="http://www.w3.org/2000/svg" height="24"
+                            viewBox="0 0 24 24" width="24">
+                            <path d="M0 0h24v24H0z" fill="none"></path>
+                            <path
+                                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                            </path>
+                        </svg></span></h3>
+                <h3>My Tickets</h3>
+                <h3>Help</h3>
+            </header>
+            
+                   <div for="top-bar3" style="
+">
+        
+    
+   <img src="css/image/eer.jpeg" alt="img" class="path" style="
+    img.path {
+    height: 6px;
+};
+    height: 53px;
+    width: 423px;
+    margin-top: 390px;
+    margin-bottom: -60px;
+    margin-left: -13px;
+  ">
+       
+            <main>
+                
+                   
+                
+                
+                <div class="ticketbox" >
+                    
+                
+                    <div class="ticket">
+                        <div class="top">
+                            <div class="seller">
+                                <h3 class="sellerinfo">Capital One® Cardholder Presale&nbsp;&nbsp;&nbsp; <b>ⓘ</b></h3>
+                            </div>
+                            <div class="seatinfo">
+                                <span class="s-box">
+                                    <h4 class="mini">SEC</h4>
+                                    <h2 class="big">XXX</h2>
+                                </span>
+                                <span class="s-box">
+                                    <h4 class="mini">ROW</h4>
+                                    <h2 class="big">X</h2>
+                                </span>
+                                <span class="s-box">
+                                    <h4 class="mini">SEAT</h4>
+                                    <h2 class="big">XX</h2>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mid">
+                          <img src="css/image/wap.png" alt="" style="width: 340px;height: 174px;margin-left: -11px;">
+                            <div class="overlay"></div>
+                            <div class="text-area">
+                                <h3 class="title">You have No active events</h3>
+                                <h3 class="sub"><span id="event-date">tap the "for you" menu to get to the manager
+                                        area</span><svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48">
+                                <path d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z">
+                                </path>
+                            </svg>
+                                    </svg> <span class="event-location">Empower Field at Mile High</span></h3>
+                            </div>
+                        </div>
+                       <div class="bottom">
+                                <h3 class="other">SECTION </h3>
+                                
+                                <div class="buttonbox">
+                                    <img style="width: 254px;height: 36px;" 40px"="" src="css/image/tikitakataka.jpeg" alt="">
+                                </div>
+
+                                <div class="barcodebox" style="display: flex; justify-content: center; width: full">
+                                    <h4 onclick="viewDetails(1)">Ticket Details</h4>
+                                </div>
+                                
+                            </div>
+                        <div class="color-bottom" style="
+    height: 3px;
+">
+                                    
+                            </div>
+                    </div>
+
+                </div>
+
+                <div class="mid-dots">
+                    <div class="dots" id="dots">
+
+                        <span><svg id="dot1" xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                width="48">
+                                <path
+                                    d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z">
+                                </path>
+                            </svg> </span>
+                        <span><svg id="dot3" xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                width="48">
+                                <path
+                                    d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z">
+                                </path>
+                            </svg> </span>
+                    </div>
+                </div>
+                <div class="tf-sell">
+                    <button type="button" onclick="showTransferTicket()">Transfer</button>
+                    <button type="button">Sell</button>
+                </div>
+
+                <div class="mapbox">
+                    <div class="map">
+                        <img src="css/image/tmobil.jpeg" alt="">
+                    </div>
+                    <div class="map-text">
+                        <h3 id="stad-map" style="display:none !important;">Gilette Stadium</h3>
+                    </div>
+                </div>
+            </main>
+
+
+            <div class="transfer">
+                <div class="false-overlay" onclick="closeTF();"></div>
+                <div class="block" id="stage-1">
+
+                    <div class="transfer-header">
+                        <p>SELECT TICKETS TO TRANSFER</p>
+                    </div>
+
+                    <div class="sec-row">
+                        <p>Sec 323, Row 14</p>
+                        <p><span style="align-items:center;"><img src="images/tickets32.png" alt=""
+                                    style="width:14px;height:14px;margin-right:2rem"></span> 4 tickets</p>
+                    </div>
+
+                    <div class="bf-tk">
+                        <div class="ticket-t-box">
+
+                            <div class="seat-box">
+                                <div class="seat-box-header">
+                                    <p>SEAT 1</p>
+                                </div>
+                                <div class="round">
+                                    <span class="circle"></span>
+                                </div>
+                            </div>
+
+                            <div class="seat-box">
+                                <div class="seat-box-header">
+                                    <p>SEAT 2</p>
+                                </div>
+                                <div class="round">
+                                    <span class="circle"></span>
+                                </div>
+                            </div>
+
+                            <div class="seat-box">
+                                <div class="seat-box-header">
+                                    <p>SEAT 3</p>
+                                </div>
+                                <div class="round">
+                                    <span class="circle"></span>
+                                </div>
+                            </div>
+
+                            <div class="seat-box">
+                                <div class="seat-box-header">
+                                    <p>SEAT 4</p>
+                                </div>
+                                <div class="round">
+                                    <span class="circle"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stage-1-footer">
+                        <span>0 Selected</span>
+                        <span class="st-1-svgbar">TRANSFER TO <svg xmlns="http://www.w3.org/2000/svg" height="48"
+                                viewBox="0 -960 960 960" width="48">
+                                <path d="M400-80 0-480l400-400 56 57-343 343 343 343-56 57Z"></path>
+                            </svg></span>
+
+                    </div>
+
+                </div>
+
+                <div class="block" id="stage-2">
+                    <div class="transfer-header">
+                        <p>TRANSFER TICKETS</p>
+                    </div>
+                    <div class="selected-sec-row">
+                        <p>1 Ticket Selected</p>
+                        <p>Sec <b>323</b> Row <b>14</b> Seat <b>1, 2, 3</b></p>
+                    </div>
+                    <div class="bf-tk" style="">
+                        <div class="funbact-a">
+                            <div class="field">
+                                <p>First Name</p>
+                                <input type="text" placeholder="First Name" id="firstname">
+                            </div>
+                            <div class="field">
+                                <p>Last Name</p>
+                                <input type="text" placeholder="Last Name" id="lastname">
+                            </div>
+                            <div class="field">
+                                <p>Email or Mobile Number</p>
+                                <input type="text" placeholder="Email or Mobile Number" id="email">
+                            </div>
+                            <div class="field">
+                                <p>Note</p>
+                                <textarea name="" cols="30" rows="10" id="note"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-2-footer">
+
+                        <span class="st-2-svgbar"><svg xmlns="http://www.w3.org/2000/svg" height="48"
+                                viewBox="0 -960 960 960" width="48">
+                                <path d="M400-80 0-480l400-400 56 57-343 343 343 343-56 57Z"></path>
+                            </svg>BACK</span>
+                        <span id="st-2-tf">TRANSFER 3 TICKETS</span>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </section>
+
+        <section class="ticket-details">
+        </section>
+
+        <section class="sell" style="display: none;">
+            <div class="main">
+                <div class="top">
+                    <div class="imgsell" style="margin-top:4.5rem;">
+                       <img src="css/image/sella1.png" alt="" style="
+    width: 180px;
+    height: 162px;
+">
+                    </div>
+                    <h3
+                        style="font-size:1.3rem;color:var(--white);font-weight:100;margin-top:.5rem;animation: fadein .3s linear forwards;">SELL TICKET FROM ANY SITE</h3>
+                    <p style="font-size:.8rem;color:var(--onyx);">Get acess to millions of fans, even if you didn't buy tickets on Ticketmaster.</p>
+                    <br><div class="sliders" style="margin-top:-3rem;">
+                        <span class="material-icons" style="color:var(--white);font-size:3.8rem;">.</span>
+                        <span class="material-icons" style="color:var(--onyx);font-size:3.8rem;">.</span>
+                    </div></br>
+                    <p style="color:rgb(45,106,215);margin-bottom:1rem;margin-top:.2.5rem;">Learn How It Works</p>
+                </div>
+                <div class="bottom" style="">
+                    <div class="sell-t">
+                        <h3>Sell Your Tickets</h3>
+                    </div>
+                    <div class="bottom-body" style="">
+                        <div class="bar">
+                            <span class="img"><img src="css/image/tick_sell.png" alt=""
+                                    style="padding:1rem .5rem 1rem 1rem;"></span>
+                            <p><span>Tickets I'm Selling</span><span class="material-symbols-rounded"
+                                    style="font-size:.8rem;color:var(--onyx);padding-right:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                        <div class="bar">
+                            <span class="img"><img src="css/image/sold_tickets.png" alt=""
+                                    style="padding:1rem .5rem 1rem 1rem;"></span>
+                            <p><span>Sold Tickets </span><span class="material-symbols-rounded"
+                                    style="font-size:.8rem;color:var(--onyx);padding-right:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                        <div class="bar">
+                            <span class="img"><img src="css/image/expired.png" alt=""
+                                    style="padding:1rem .5rem 1rem 1rem;"></span>
+                            <p><span>Expired Tickets</span> <span class="material-symbols-rounded"
+                                    style="font-size:.8rem;color:var(--onyx);padding-right:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <footer>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_discover()">
+                    <i><img src="css/image/discover_grey.png" alt="" style="padding-top:.2rem;"></i>
+                    <p>Discover</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_manager()">
+                    <i><img src="css/image/for_you_grey.png" alt=""></i>
+                    <p>For You</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_event()">
+                    <i><img src="css/image/grey_event.png" alt=""></i>
+                    <p>My events</p>
+                </span>
+                <span style="display:flex; flex-direction:column;">
+                    <i><img src="css/image/sell_blue.png" alt=""></i>
+                    <p style="color:var(--blue)">Sell</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_account()">
+                    <i><img src="css/image/account_grey.png" alt=""></i>
+                    <p>My Account</p>
+                </span>
+            </footer>
+
+
+        </section>
+
+        <section class="account" style="display: none;">
+
+            <div class="heading">
+                <h3>My Account</h3>
+            </div>
+            <div class="header">
+                <h3 id="account-name"></h3>
+                <p id="account-email"></p>
+            </div>
+            <div class="main">
+                <div class="notifications">
+                    <h3>Notifications</h3>
+                    <div class="block">
+                        <div class="block-right">
+                            <p><img src="css/image/envelope2.png" alt=""> My Notifications</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg>
+                                </span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+
+                        <div class="block-right" style="margin-top:-.5rem">
+                            <p><img src="css/image/bell.png" alt=""> Receive Notifications?</p>
+                            <p style="position:relative"><img src="css/image/slider_on.png" alt=""
+                                    style="width:46px;height:35px;margin-top:-.2rem"></p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="location-settings">
+                    <h3>Location Settings</h3>
+                    <div class="block">
+
+                        <div class="block-right">
+                            <p><img src="css/image/dest.png" alt=""> My Location</p>
+                            <p style="position:relative;color:var(--zima-blue)"> <span id="account-location"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span> <span><img
+                                        src="css/image/edit.png" alt=""
+                                        style="width:18px;position:absolute;right:0rem;"></span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/flag2.png" alt="" style="width:20px;height:20px;margin-right:.8rem;"> My
+                                Country</p>
+                            <p style="position:relative;color:var(--zima-blue)">United States &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="css/image/edit.png" alt=""
+                                    style="width:18px;position:absolute;right:0rem;"></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right" style="position:relative;margin-top:-.5rem;">
+                            <p><img src="css/image/flight.png" alt="" style="width:16px;height:16px;margin-right:1.2rem">
+                                Location Based Content</p>
+                            <p><img src="css/image/slider_off.png" alt="" style="width:48px;height:31px;margin-top:0rem">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prefrences">
+                    <h3>Preferences</h3>
+                    <div class="block">
+
+                        <div class="block-right">
+                            <p><img src="css/image/heart.png" alt="" style="width:20px;height:20px;">My Favourites</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg>
+                                </span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/walletstuff.png" alt="" style="width:20px;height:20px;">Saved Payment
+                                Methods</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg>
+                                </span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/app-icoch.png" alt="" style="width:20px;height:20px;">Change App Icon
+                            </p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg>
+                                </span></p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="prefrences" style="margin-top:.5rem">
+                    <h3>Help &amp; Guidance</h3>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/question.png" alt="" style="width:23px;height:23px;">Need Help?</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/pen.png" alt="" style="width:20px;height:20px;">Give us Feedback</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <span></span>
+                        <div class="block-right">
+                            <p><img src="css/image/buku.png" alt="" style="width:20px;height:20px;">Legal</p>
+                            <p><span class="material-symbols-rounded" style="font-size:1rem;"><svg
+                                        xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960"
+                                        width="48">
+                                        <path d="m304-82-56-57 343-343-343-343 56-57 400 400L304-82Z"></path>
+                                    </svg></span></p>
+                        </div>
+                    </div>
+                    <div class="block" style="margin:3rem 0 2rem 0;">
+                        <span></span>
+                        <div class="block-right">
+                            <p style="color:rgb(220,86,107)"><img src="css/image/logout.png" alt=""
+                                    style="width:20px;height:20px;padding-top:.2rem;">Sign Out</p>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+            <footer>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_discover()">
+                    <i><img src="css/image/discover_grey.png" alt="" style="padding-top:.2rem;"></i>
+                    <p>Discover</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_manager()">
+                    <i><img src="css/image/for_you_grey.png" alt=""></i>
+                    <p>For You</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_event()">
+                    <i><img src="css/image/grey_event.png" alt=""></i>
+                    <p>My events</p>
+                </span>
+                <span style="display:flex; flex-direction:column;" onclick="switch_to_sell()">
+                    <i><img src="css/image/sell_grey.png" alt=""></i>
+                    <p>Sell</p>
+                </span>
+                <span style="display:flex; flex-direction:column;">
+                    <i><img src="css/image/account-blue.png" alt=""></i>
+                    <p style="color:var(--blue)">My Account</p>
+                </span>
+            </footer>
+
+
+        </section>
+    </section>
+
+
+
+
+
+    <script>
+
+
+        var events = document.querySelector('.events');
+        var manager = document.querySelector('.manager');
+        var tickets = document.querySelector('.tickets');
+        var discover = document.querySelector('.discover');
+        var sell = document.querySelector('.sell');
+        var account = document.querySelector('.account');
+        var startup = document.querySelector('.startup');
+        var startup_disco = document.querySelector('.startup-disco');
+
+
+        var marked = []
+        var ticketDet = {}
+
+        events.style.display = "none";
+        manager.style.display = "none";
+        discover.style.display = "none";
+        tickets.style.display = "none";
+        sell.style.display = "none";
+        account.style.display = "none";
+        startup_disco.style.display = "none";
+        startup.style.display = "";
+
+        function disableStartup() {
+            startup.classList.add('vanish');
+            startup.style.display = "none";
+            startup_disco.style.display = "";
+            startup_disco.classList.add('appear');
+
+            setTimeout(() => {
+                startup_disco.classList.remove('appear');
+                startup_disco.classList.add('vanish');
+                discover.style.display = "";
+                startup_disco.style.display = "none"
+            }, 1000)
+
+
+
+
+        }
+
+
+        setTimeout(() => {
+            disableStartup();
+        }, 2000)
+
+        //disableStartup()
+
+
+        var managerCount = 0;
+        var managerCounter = 0;
+
+
+        if (!localStorage.getItem("events")) {
+            localStorage.setItem("events", JSON.stringify([]))
+        }
+        if (!localStorage.getItem("manager_info")) {
+            localStorage.setItem("manager_info", JSON.stringify({
+                name: 'Bob smith',
+                email: 'bobsmithy@email.com',
+                location: "seattle, WA",
+            }))
+        }
+
+
+        document.querySelector('#add-modal').style.display = 'none';
+
+
+
+
+
+        function removeNoti() {
+            document.querySelector('.main-footer').classList.remove('add')
+            document.querySelector('.main-footer').classList.add('vanish')
+            document.querySelector('.main-footer').style.display = "none";
+
+        }
+
+
+
+
+
+        tickets.style.marginTop = "100vh";
+        function showTickets() {
+            tickets.style.marginTop = ""
+            events.style.display = "none";
+            document.querySelector('.ticketbox').classList.add('appear-t')
+        }
+        function hideTickets() {
+            tickets.style.marginTop = "100vh"
+            events.style.display = "";
+            document.querySelector('.ticketbox').classList.remove('appear-t')
+        }
+
+
+        function display_manager_info() {
+            const info = JSON.parse(localStorage.getItem('manager_info'))
+            const events = JSON.parse(localStorage.getItem('events'))
+            const main = document.querySelector('#manager-tkt');
+            document.getElementById('err-msg').value = localStorage.getItem('errormessage') || "";
+
+            document.querySelector('#manager-name').innerHTML = info.name
+            document.querySelector('#manager-email').innerHTML = info.email
+            document.querySelector('#manager-location').innerHTML = info.location
+
+            document.querySelector('#no_events').innerHTML = events.length;
+
+
+            main.innerHTML = "";
+            for (var x = 0; x < events.length; x++) {
+                if (!events[x].active) {
+                    var data = events[x];
+                    main.innerHTML += `
+                    <div class="tkt" >
+                        <div class="top">
+                            <small>NOT ACTIVE</small>
+                            <small>id:${data.id}</small>
+
+                        </div>
+                        <div class="main">
+                            <div class="left">
+                                <h3>${data.day_of_week}, ${data.month} ${data.day}, ${data.year}</h3>
+                                <h3>${data.stadium_name}</h3>
+                                <h3>${data.stadium_city}, ${data.stadium_state}</h3>
+                                <h3>Sec ${data.sec}, Row ${data.row}, Seat ${data.seat_from} to ${data.seat_to}</h3>
+                                <button type="button" onclick="setActive(${data.id})">Set Active</button>
+                            </div>
+                            <div class="right">
+                                <button type="button">Edit</button>
+                                <button type="button">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                    `
+
+                } else {
+                    var data = events[x];
+                    main.innerHTML += `
+                    <div class="tkt active" >
+                        <div class="top">
+                            <small>ACTIVE</small>
+                            <small>id:${data.id}</small>
+
+                        </div>
+                        <div class="main">
+                            <div class="left">
+                                <h3>${data.day_of_week}, ${data.month} ${data.day}, ${data.year}</h3>
+                                <h3>${data.stadium_name}</h3>
+                                <h3>${data.stadium_city}, ${data.stadium_state}</h3>
+                                <h3>Sec ${data.sec}, Row ${data.row}, Seat ${data.seat_from} to ${data.seat_to}</h3>
+                            </div>
+                            <div class="right">
+                                <button type="button">Edit</button>
+                                <button type="button">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                    `
+                }
+            }
+
+        }
+
+        const closeTF = () => {
+            var stage_1 = document.getElementById('stage-1')
+            var stage_2 = document.getElementById('stage-2')
+            const transfer = document.querySelector('.transfer');
+            transfer.style.display = "none";
+            stage_1.style.display = "none";
+            stage_2.style.display = "none";
+            stage_2.style.display = "none";
+        }
+
+
+        function showTransferTicket() {
+            var stage_1 = document.getElementById('stage-1')
+            var stage_2 = document.getElementById('stage-2')
+
+            var event_obj;
+            const events = JSON.parse(localStorage.getItem('events'));
+
+
+
+
+            for (var x = 0; x < events.length; x++) {
+                if (events[x].active) {
+                    const data = events[x]
+                    var tickets_word;
+                    var for_tickets_loop = ``;
+
+                    for (var k = data.seat_from; k <= data.seat_to; k++) {
+                        for_tickets_loop += `
+                            <div class="seat-box">
+                                    <div class="seat-box-header">
+                                        <p>SEAT ${k}</p>
+                                    </div>
+                                    <div class="round">
+                                        <span class="circle" onclick="markSeat('${k}')" id='circle${k}'></span>
+                                    </div>
+                                </div>
+                    
+                        `
+                    }
+
+                    if (data.seat_to - data.seat_from > 1) {
+                        tickets_word = `${parseInt(data.seat_to) - parseInt(data.seat_from) + 1} tickets`
+                    } else {
+                        tickets_word = '1 ticket'
+                    }
+
+                    stage_1.innerHTML = `
+                    <div class="transfer-header">
+                        <p>SELECT TICKETS TO TRANSFER</p>
+                    </div>
+
+                    <div class="sec-row">
+                        <p><b>Sec ${data.sec}, Row ${data.row}</b></p>
+                        <p><span style="align-items:center;"><img src="/images/./tickets32.png" alt="" style="width:14px;height:14px;margin-right:.2rem;"></span><b>${tickets_word}</b></p>
+                    </div>
+
+                    <div class="bf-tk">
+                            <div class="ticket-t-box">
+                                
+                                ${for_tickets_loop}
+                
+                            </div>
+
+                    </div>
+
+
+                    <div class="stage-1-footer">
+                        <span id="selected-stage-1">0 Selected</span>
+                        <span class="st-1-svgbar" onclick="nextStage();">TRANSFER TO <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M400-80 0-480l400-400 56 57-343 343 343 343-56 57Z"/></svg></span>
+
+                    </div>
+                    `
+                    ticketDet.sec = data.sec;
+                    ticketDet.row = data.row;
+
+                    break;
+                }
+            }
+
+            if (marked.length >= 1) {
+                for (var n = 0; n < marked.length; n++) {
+                    //console.log(`circle${marked[n]}`)
+                    document.getElementById(`circle${marked[n]}`).classList.add('active');
+                    // document.getElementById('circle1').classList.add('active')
+
+                }
+                document.getElementById('selected-stage-1').innerHTML = `${marked.length} Selected`;
+                document.querySelector('.stage-1-footer').style.opacity = '1';
+
+            }
+
+            const transfer = document.querySelector('.transfer');
+            transfer.style.display = "flex";
+            stage_2.style.display = "none";
+            stage_1.style.display = "block";
+
+
+        }
+
+        const nextStage = () => {
+
+            if (localStorage.getItem('errormessage')) {
+                alert(`NOTE:${localStorage.getItem('errormessage')}`);
+            } else {
+                var stage_1 = document.getElementById('stage-1')
+                var stage_2 = document.getElementById('stage-2')
+
+                if (marked.length >= 1) {
+                    stage_1.style.display = "none";
+
+
+                    stage_2.innerHTML = `
+            <div class="transfer-header">
+                        <p>TRANSFER TICKETS</p>
+                    </div>
+                    <div class="selected-sec-row">
+                        <p>1 Ticket Selected</p>
+                        <p>Sec <b>${ticketDet.sec}</b> Row <b>${ticketDet.row}</b>  Seat <b>${marked.sort().join(', ')}</b></p>
+                    </div>
+                    <div class="bf-tk" style="">
+                        <div class="funbact-a">
+                            <div class="field">
+                                <p><b>First Name</b></p>
+                                <input type="text" placeholder="First Name" id="firstname">
+                            </div>
+                            <div class="field">
+                                <p><b>Last Name</b></p>
+                                <input type="text" placeholder="Last Name" id="lastname">
+                            </div>
+                            <div class="field">
+                                <p><b>Email or Mobile Number</b></p>
+                                <input type="text" placeholder="Email or Mobile Number" id="email">
+                            </div>
+                            <div class="field">
+                                <p><b>Note</b></p>
+                                <textarea name=""  cols="30" rows="10" id="note"></textarea>
+                            </div>
+                        </div>
+                     </div>
+
+                    <div class="stage-2-footer">
+                        
+                        <span class="st-2-svgbar" onclick="showTransferTicket()"><svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M400-80 0-480l400-400 56 57-343 343 343 343-56 57Z"/></svg>BACK</span>
+                        <span id='st-2-tf'>TRANSFER ${marked.length} TICKETS</span>
+                    </div>
+            `
+                    stage_2.style.display = "block";
+                }
+
+            }
+
+        }
+
+
+
+
+        const markSeat = (n) => {
+            if (marked.indexOf(n) == -1) {
+                marked.push(n)
+            } else {
+                marked.splice(marked.indexOf(n), 1)
+            }
+
+            document.getElementById(`circle${n}`).classList.toggle('active');
+
+            document.getElementById('selected-stage-1').innerHTML = `${marked.length} Selected`;
+
+            if (marked.length >= 1) {
+                document.querySelector('.stage-1-footer').style.opacity = '1';
+            } else {
+                document.querySelector('.stage-1-footer').style.opacity = '.5';
+            }
+        }
+
+        function setErrorMessage(value) {
+            if (value) {
+                localStorage.setItem('errormessage', value);
+                alert("error message is set!")
+            } else {
+                if (localStorage.getItem('errormessage')) {
+                    localStorage.removeItem('errormessage');
+                    alert("error message is cleared!")
+                }
+            }
+        }
+
+        function add_events_info() {
+            const events = JSON.parse(localStorage.getItem('events'))
+            const tktbox = document.querySelector('.ticketbox')
+            const tktdet = document.querySelector('.ticket-details')
+
+
+            for (var x = 0; x < events.length; x++) {
+                if (events[x].active) {
+                    var data = events[x]
+                    document.querySelector('#event-date').innerHTML = `${data.day_of_week.toLowerCase()}, ${data.month.toLowerCase()} ${data.day}, ${data.time.toLowerCase()} `
+                    document.querySelector('#event-location').innerHTML = `${data.stadium_name}`
+                    document.querySelector('#no_of_tickets').innerHTML = `${(parseInt(data.seat_to) - parseInt(data.seat_from)) + 1} tickets`
+
+
+                    document.querySelector('#e-image').src = `css/image/wap.png`
+                    document.querySelector('#e-image').style.width = "" //style="width:100%;height:13.8rem;padding:0 !important;"
+                    document.querySelector('#e-image').style.height = "" //style="width:100%;height:13.8rem;padding:0 !important;"
+                    document.querySelector('#e-image').style.padding = ""
+                    document.querySelector('.event-title').innerHTML = `Stray Kids World Tour [dominATE SEATTLE]`
+
+
+                    tktbox.innerHTML = "";
+                    tktdet.innerHTML = "";
+                    document.querySelector('#dots').innerHTML = "";
+
+
+                    if (data.stadium_name.toLowerCase().includes("hard rock")) {
+                        document.querySelector('.mapbox .map').innerHTML = `
+                            <img src="/images/map3.png" alt="" style="margin-top:-1.5rem;">
+                        `
+                    }
+                    else if (data.stadium_name.toLowerCase().includes("roger")) {
+                        document.querySelector('.mapbox .map').innerHTML = `
+                            <img src="/images/map4.png" alt="" style="margin-top:-1.5rem;">
+                        `
+                    }
+                    else if (data.stadium_name.toLowerCase().includes("lucas")) {
+                        document.querySelector('.mapbox .map').innerHTML = `
+                            <img src="css/image/map5.png" alt="" style="margin-top:-1.5rem;">
+                        `
+                    } else {
+                        document.querySelector('.mapbox .map').innerHTML = `
+                            <img src="css/image/tmobil.jpeg" alt="" style="margin-top:-1.5rem;width: 400px;border-radius: 15px 15px 0 0;">
+                        `
+                    }
+
+
+
+
+                    document.querySelector('#stad-map').innerHTML = data.stadium_name
+                    for(var y = parseInt(data.seat_from); y < parseInt(data.seat_to) + 1; y++){
+
+                        if(data.stadium_name.toLowerCase().includes('lucas')){
+
+                        
+                        tktbox.innerHTML += `
+                        <div class="ticket">
+                            <div class="top">
+                                <div class="seller">
+                                    <h3 class="sellerinfo" style="text-transform:capitalize;">${data.ticket_type}</h3><b>&#9432;</b>
+                                </div>
+                                <div class="seatinfo">
+                                    <span class="s-box"><h4 class="mini">SEC</h4><h2 class="big">${data.sec}</h2></span>
+                                    <span class="s-box"><h4 class="mini">ROW</h4><h2 class="big">${data.row}</h2></span>
+                                    <span class="s-box"><h4 class="mini">SEAT</h4><h2 class="big">${y}</h2></span>
+                                </div>
+                            </div>
+                            <div class="">
+<img src="css/image/wap.png" alt="" style="width: 340px;height: 174px;margin-left: -11px;">
+                            <div class="overlay"></div>
+                                <div class="text-area">
+                                    <h3 class="title">Stray Kids World Tour [dominATE SEATTLE]</h3>
+                                    <h3 class="sub"><span id="event-date">${data.day_of_week}, ${data.month} ${data.day}, ${data.time}  </span><span class="event-location">•&nbsp;${data.stadium_name}</span></h3>
+                                </div>
+                            </div>
+
+                            <div class="color-bottom" style="
+    height: 3px;
+">
+                                    
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        `
+                        } else {
+                            tktbox.innerHTML += `
+                        <div class="ticket">
+                            <div class="top">
+                                <div class="seller">
+                                    <h3 class="sellerinfo" style="text-transform:capitalize;">${data.ticket_type}</h3>
+                                </div>
+                                <div class="seatinfo">
+                                    <span class="s-box"><h4 class="mini">SEC</h4><h2 class="big">${data.sec}</h2></span>
+                                    <span class="s-box"><h4 class="mini">ROW</h4><h2 class="big">${data.row}</h2></span>
+                                    <span class="s-box"><h4 class="mini">SEAT</h4><h2 class="big">${y}</h2></span>
+                                </div>
+                            </div>
+                            <div class="mid">
+                               <img src="css/image/wap.png" alt="" style="width: 340px;height: 174px;margin-left: -11px;">
+                                <div class="overlay"></div>
+                                <div class="text-area">
+                                    <h3 class="title">Stray Kids World Tour [dominATE SEATTLE]</h3>
+                                    <h3 class="sub"><span id="event-date">${data.day_of_week}, ${data.month} ${data.day}, ${data.time}  </span><span class="event-location">•&nbsp;${data.stadium_name}</span></h3>
+                                </div>
+                            </div>
+                            <div class="bottom">
+                                <h3 class="other">${data.other_info}</h3>
+                                
+                                <div class="buttonbox">
+                                    <img style="width: 254px;height: 36px;" 40px"="" src="css/image/tikitakataka.jpeg" alt="">
+                                </div>
+
+                                <div class="barcodebox" style="display: flex; justify-content: center; width: full">
+                                    <h4 onclick="viewDetails(${y})">Ticket Details</h4>
+                                </div>
+                                
+                            </div>
+                            <div class="color-bottom" style="
+    height: 3px;
+">
+                                    
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        `
+                        }
+                        document.querySelector('#dots').innerHTML += `<span><svg id="dot${y}" xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z"/></svg> </span>`
+                        
+                        tktdet.innerHTML += `
+                        <div class="tkt-det" id="sk${y}">
+                            <header>
+                                <span class="close-btn" onclick="closeDetails(${y})"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></span>
+                                
+                                <div class="header2">
+                                    
+                                    <div class="heading" style="padding-top:.2rem;">
+                                        <h3 style="font-weight:500;font-size:18px;">Ticket Details</h3>
+                                    </div>
+                                  
+                                </div>
+                            </header>
+                            
+                        
+                            <main>
+                                <div class="infobox">
+                                    <h4><b>Seat Location</b></h4>
+                                    <p>SEC ${data.sec} / ROW ${data.row} / SEAT ${y}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Stray Kids World Tour [dominATE SEATTLE]</b></h4>
+                                    <p>${data.day_of_week}, ${data.month} ${data.day}, ${data.time} </p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Entry info</b></h4>
+                                    <p style="text-transform:uppercase">${data.entry_info}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Ticket info</b></h4>
+                                    
+                                    <p style="text-transform:uppercase">LIVE NATION PRESENTS</p>
+                                    <p style="text-transform:uppercase"> STRAY KIDS</p>
+                                    <p style="text-transform:uppercase">DOMINATE WORLD TOUR</p>
+                                    <p style="text-transform:uppercase">${data.stadium_name}</p>
+                                    
+                                    <p style="text-transform:uppercase">${data.day_of_week} ${data.month} ${data.day} ${data.year} ${data.time}</p>
+                                    
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Barcode Number</b></h4>
+                                    <p style="text-transform:uppercase">${data.barcode}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>${data.stadium_name}</b></h4>
+                                    <p>${data.stadium_city}, ${data.stadium_state} US</p>
+                                </div>
+                               
+                                <div class="infobox">
+                                    <h4><b>order number</b></h4>
+                                    <p style="text-transform:uppercase">${data.order_no}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Ticket type</b></h4>
+                                    <p>${data.ticket_type}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Title_Purchase_Date</b></h4>
+                                    <p>${data.purchase_date}</p>
+                                </div>
+                                <div class="infobox">
+                                    <h4><b>Ticket Price</b></h4>
+                                    
+                                        <div style="display:flex;justify-content:space-between;width:100%;color:red;">
+                                            
+                                            <p contenteditable="true">${data.ticket_type}</p>
+                                            <p>$998.56</p>
+                                          
+                                        </div>
+                                    
+                                        <div style="display:flex;justify-content:space-between;width:100%;color:red;">
+                                            
+                                            <p>Fee</p>
+                                            <p contenteditable="true">$52.20</p>
+                                          
+                                        </div>
+                                        <div style="display:flex;justify-content:space-between;width:100%;color:red;">
+                                            <p>Grand Total</p>
+                                            <p contenteditable="true">$946.36</p>
+                                        </div>
+                                  
+                                   
+                                </div>
+                
+                                <div class="infobox" style="border-bottom:none;margin-bottom:-10rem;">
+                                    <h4><b>Terms & Conditions</b></h4>
+                                    <p style="text-transform:none">
+                                        Take care of your ticket, as it cannot be replaced if lost,stolen or destroyed, and is valid only for event and seat
+                printed on ticket. This ticket is a revocable license to
+                atend the event Ilated on the front ofthe ticket and is
+                subject to the full terms found at www.ticketmaster.com.
+                Such license may be revoked without refund for
+                noncompliance with terms. Unlawful sale or attempted
+                sale prohibited. Tickets obtained from unauthorized
+                sources may be invalid, lost, stolen, or counterfeit and if
+                so, ere veid. Meximum resale restrictons ray apply. NY:
+                if venue seats more than 5,000 persons, ticket may not
+                be resold within 1,500 feet from the physical structure of
+                this place of entertainment under penalty oflaw. IF an
+                event is not played, ticket may be exchanged for same
+                price seat for either: (3) rescheduied event, if any; or, if
+                applicable, (b) any event designated by.the place of
+                entertainment, within 12 months of original event, if
+                available. TIME, OPPONENT, ROSTERS AND DATE
+                SUBJECT TO CHANGE. This ticket may not be used for
+                adverhising. pramotlon or other ttede purpeses without
+                the written censent ofissuer. Appticable taxes are
+                included Holder assumes all risks hazards, * and dangers
+                occurring before, during or after event, including injury
+                by any cause, or arising from or relating in any way to the
+                risk of contracting a communicable disease orillness
+                (including exposure to COVID-19, a bacteria, virus, or
+                other pathogen capable of causing a communicable
+                disease or illness), however caused or contracted, and
+                hereby waives all claims and potential claims against, the
+                venue r league participants, E clubs, artists, promoters,
+                Ticketmaster, and eech of their tespecrive
+                representatives, affliates and personnel.
+                                    </p>
+                                </div>
+                                
+                            </main>
+                        </div>
+                        
+                        
+                        
+                        
+                        
+                        `
+
+                   
+                    }
+
+                    break;
+                }
+            }
+
+        }
+
+
+
+        const switch_to_event = () => {
+            managerCounter = 0;
+            document.querySelector(".events").style.display = "";
+            document.querySelector(".discover").style.display = "none";
+            document.querySelector(".sell").style.display = "none";
+            document.querySelector(".account").style.display = "none";
+
+            tickets.style.display = "";
+            add_events_info();
+
+            const addActiveClass = (entries, observer) => {
+                entries.forEach(entry => {
+                    var pk = `${entry.target.id}`
+                    if (entry.isIntersecting) {
+                        document.getElementById(`dot${pk.replace('aw', '')}`).classList.add('active')
+                    } else {
+                        document.getElementById(`dot${pk.replace('aw', '')}`).classList.remove('active')
+                    }
+                })
+            }
+
+            const observer = new IntersectionObserver(addActiveClass, options);
+            const walletButtons = document.querySelectorAll(".applewalletbutton")
+
+            var options = {
+                threshold: .8,
+            };
+
+            walletButtons.forEach(Wbtn => {
+                observer.observe(Wbtn);
+            })
+            setTimeout(() => {
+                document.querySelector('.main-footer').classList.add('appear')
+                document.querySelector('.main-footer').classList.remove('vanish')
+            }, 500);
+            setTimeout(() => {
+                document.querySelector('.main-footer').classList.add('vanish')
+                document.querySelector('.main-footer').classList.remove('add')
+            }, 5000);
+        }
+
+
+        const viewDetails = (id) => {
+            document.querySelector(`#sk${id}`).style.display = "block";
+            setTimeout(() => {
+
+                document.querySelector(`#sk${id}`).style.top = '0';
+            }, 100)
+        }
+
+        const closeDetails = (id) => {
+            document.querySelector(`#sk${id}`).style.top = '100vh';
+            setTimeout(() => {
+                document.querySelector(`#sk${id}`).style.display = "none";
+            }, 100)
+        }
+
+
+
+        function switch_to_discover() {
+            managerCounter = 0;
+            document.querySelector(".events").style.display = "none";
+            const info = JSON.parse(localStorage.getItem('manager_info'))
+            document.querySelector('#discover_location').innerHTML = info.location || "City or Zip Code"
+            document.querySelector(".discover").style.display = "";
+            document.querySelector(".manager").style.display = "none";
+            document.querySelector(".sell").style.display = "none";
+            document.querySelector(".account").style.display = "none";
+            tickets.style.display = "none";
+        }
+
+
+
+        function switch_to_manager() {
+            managerCounter += 1;
+            if (managerCounter) {
+                document.querySelector(".events").style.display = "none";
+                document.querySelector(".discover").style.display = "none";
+                document.querySelector(".manager").style.display = "";
+                document.querySelector(".sell").style.display = "none";
+                document.querySelector(".account").style.display = "none";
+                tickets.style.display = "none";
+                display_manager_info()
+                dtd();
+            }
+        }
+
+        function updateManagerInfo() {
+            const info = JSON.parse(localStorage.getItem('manager_info'))
+            info.name = document.querySelector('#manager-name').innerHTML
+            info.email = document.querySelector('#manager-email').innerHTML
+            info.location = document.querySelector('#manager-location').innerHTML
+
+            localStorage.setItem('manager_info', JSON.stringify(info));
+            alert('info updated successfully !')
+        }
+
+
+
+        function switch_to_sell() {
+            managerCounter = 0;
+            document.querySelector(".events").style.display = "none";
+            document.querySelector(".discover").style.display = "none";
+            document.querySelector(".sell").style.display = "";
+            document.querySelector(".manager").style.display = "none";
+            document.querySelector(".account").style.display = "none";
+            tickets.style.display = "none";
+        }
+
+        function switch_to_account() {
+            managerCounter = 0;
+            document.querySelector(".events").style.display = "none";
+            document.querySelector(".discover").style.display = "none";
+            document.querySelector(".sell").style.display = "none";
+            document.querySelector(".manager").style.display = "none";
+            tickets.style.display = "none";
+            const info = JSON.parse(localStorage.getItem('manager_info'))
+            document.querySelector('#account-name').innerHTML = info.name
+            document.querySelector('#account-email').innerHTML = info.email
+            document.querySelector('#account-location').innerHTML = info.location || "City or Zip Code"
+            document.querySelector(".account").style.display = "";
+        }
+
+        //switch_to_manager()
+
+
+        function validateModalForm() {
+            const sec = document.getElementById('section_tkt')
+            const row = document.getElementById('row_tkt')
+            const seat_to = document.getElementById('seat_to_tkt')
+            const seat_from = document.getElementById('seat_from_tkt')
+            const stadium_name = document.getElementById('stad_name_tkt')
+            const stadium_city = document.getElementById('stad_city_tkt')
+            const stadium_state = document.getElementById('stad_state_tkt')
+            const barcode_no = document.getElementById('barcode_tkt')
+            const day = document.getElementById('day_tkt')
+            const month = document.getElementById('month_tkt')
+            const year = document.getElementById('year_tkt')
+            const day_of_week = document.getElementById('week_day_tkt')
+            const other_info = document.getElementById('others_tkt')
+            const purchase_date = document.getElementById('purchase_tkt')
+            const entry_info = document.getElementById('entry_tkt')
+            const ticket_type = document.getElementById('type_tkt')
+            const time = document.getElementById('time_tkt')
+
+            if (
+                sec.value.value.length >= 1 &&
+                seat_to.value.length >= 1 &&
+                seat_from.value.length >= 1 &&
+                stadium_name.value.length >= 1 &&
+                day_of_week.value.length >= 1 &&
+                month.value.length >= 1 &&
+                year.value.length >= 1 &&
+                day.value.length >= 1 &&
+                time.value.length >= 1 &&
+                other_info.value.length >= 1 &&
+                row.value.length >= 1
+            ) {
+                return true;
+            }
+            return false
+
+        }
+
+        function addEvent() {
+
+            if (validateModalForm) {
+
+                `
+                var data = {
+                    sec:211,
+                    row:5,
+                    seat_from:1,
+                    seat_to:4,
+                    stadium_name:'Metlife Stadium',
+                    stadium_city:'Inglewood',
+                    stadium_state:'CA',
+                    barcode_no:'#835221127-LA',
+                    ticket_type:'BILLIE EILISH Tix Presale Powered By Verified Fan',
+                    day_of_week:"sat",
+                    month:'Aug',
+                    year:'2025',
+                    active:false,
+                    purchase_date:'Sat, Mar 18 2025 - 11:07AM',
+                    day:'5',
+                    time:'6:30pm',
+                    other_info:'verizon gate',
+                    entry_info:'Entry gate 3',
+                }
+                `
+
+                var data = {}
+
+                data.sec = document.getElementById('section_tkt').value.toUpperCase()
+                data.row = document.getElementById('row_tkt').value.toUpperCase()
+                data.seat_to = document.getElementById('seat_to_tkt').value || 4
+                data.seat_from = document.getElementById('seat_from_tkt').value || 1
+                data.stadium_name = document.getElementById('stad_name_tkt').value
+                data.stadium_city = document.getElementById('stad_city_tkt').value
+                data.stadium_state = document.getElementById('stad_state_tkt').value.toUpperCase()
+                data.active = false
+                data.barcode_no = document.getElementById('barcode_tkt').value
+                data.day = document.getElementById('day_tkt').value
+                data.month = document.getElementById('month_tkt').value.toLowerCase()
+                data.year = document.getElementById('year_tkt').value
+                data.day_of_week = document.getElementById('week_day_tkt').value
+                data.other_info = document.getElementById('others_tkt').value || `SECTION ${data.sec}`
+                data.purchase_date = document.getElementById('purchase_tkt').value || 'Sat, Mar 18 2025 - 11:07AM'
+                data.entry_info = document.getElementById('entry_tkt').value
+                data.ticket_type = document.getElementById('type_tkt').value || 'Verified Fan Offer'
+                data.time = document.getElementById('time_tkt').value
+
+
+
+
+
+                var allEvents = JSON.parse(localStorage.getItem('events'));
+                console.log(allEvents)
+                if (allEvents.length === 0) {
+                    data.id = 1;
+                } else {
+                    data.id = allEvents[allEvents.length - 1].id + 1;
+                }
+                allEvents.push(data)
+
+                localStorage.setItem("events", JSON.stringify(allEvents))
+                display_manager_info();
+                document.querySelector('#add-modal').style.display = 'none';
+            }
+
+
+
+        }
+
+        const setActive = (id) => {
+            const events = JSON.parse(localStorage.getItem('events'))
+            for (var x = 0; x < events.length; x++) {
+                var data = events[x];
+                if (data.id === id) {
+                    events[x].active = true;
+                } else {
+                    events[x].active = false;
+                }
+            }
+
+            localStorage.setItem("events", JSON.stringify(events))
+            display_manager_info();
+            alert(`Event has been set as Active !!`)
+            document.querySelector('.tf-sell').innerHTML = `
+            <button type="button" onclick="showTransferTicket()">Transfer</button>
+            <button type="button">Sell</button>
+            
+            `
+        }
+
+
+
+        const enableCustomTicket = (n) => {
+            const events = JSON.parse(localStorage.getItem('events'))
+            for (var x = 0; x < events.length; x++) {
+                var data = events[x];
+
+                events[x].active = false;
+
+            }
+            localStorage.setItem("events", JSON.stringify(events))
+            display_manager_info();
+            if (n === 1) {
+                alert(`custom ticket ${n} is active`)
+
+                //const events = JSON.parse(localStorage.getItem('events'))
+                const tktbox = document.querySelector('.ticketbox')
+                const tktdet = document.querySelector('.ticket-details')
+
+
+                for (var x = 0; x < 1; x++) {
+                    if (1 == 1) {
+
+                        document.querySelector('#event-date').innerHTML = `Fri, Sep 1 - Sun, Sep 3 `
+                        document.querySelector('#event-location').innerHTML = `Stradbally Hall`
+                        document.querySelector('#no_of_tickets').innerHTML = `1 ticket`
+                        document.querySelector('#e-image').src = `css/image/wap.png`
+                        document.querySelector('#e-image').style.width = "100%" //style="width:100%;height:13.8rem;padding:0 !important;"
+                        document.querySelector('#e-image').style.height = "13.8rem" //style="width:100%;height:13.8rem;padding:0 !important;"
+                        document.querySelector('#e-image').style.padding = "0" //style="width:100%;height:13.8rem;padding:0 !important;"
+                        document.querySelector('.event-title').innerHTML = `Electric Picnic - Weekend Camping Instalment Plan`
+
+
+                        tktbox.innerHTML = "";
+                        tktdet.innerHTML = "";
+                        document.querySelector('#dots').innerHTML = "";
+                        document.querySelector('#stad-map').innerHTML = "Stradbally Hall"
+                        for (var y = 0; y < 1; y++) {
+                            tktbox.innerHTML += `
+                            <div class="ticket">
+                                <div class="top">
+                                    <div class="seller">
+                                        <h3 class="sellerinfo" contenteditable="true">TICKET</h3>
+                                    </div>
+                                    <div class="seatinfo" style="padding:1.5rem 1rem;">
+                                        <span class="s-box" style="width:33%"><h4 class="mini" style="color:transparent" contenteditable="true">SEC</h4><h2 class="big" contenteditable="true">STNDNG</h2></span>
+                                        <span class="s-box" style="width:100%"><h4 class="mini" >General Admission</h4><h2 class="big" contenteditable="true">GA7</h2></span>
+                                        <span class="s-box" style="width:33%"><h4 class="mini" style="color:transparent">ROW</h4><h2 class="big" contenteditable="true">-</h2></span>
+                                    </div>
+                                </div>
+                                <div class="mid">
+                                    <img src="css/image/wap.png" alt="" style="width:100%;height:13.8rem;padding:0 !important;">
+                                    <div class="overlay"></div>
+                                    <div class="text-area">
+                                        <h3 class="title" contenteditable="true">Electric Picnic - Weekend Camping Instalment Plan</h3>
+                                        <h3 class="sub"><span id="event-date" contenteditable="true">Fri, Sep 1 - Sun, Sep 3 </span><svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z"/></svg> <span class="event-location" contenteditable="true">Stradbally Hall</span></h3>
+                                    </div>
+                                </div>
+                                <div class="bottom">
+                                    <h3 class="other" style="margin-top:2rem;" contenteditable="true">Mobile Tickets</h3>
+                                    
+                                    <!--
+                                        <div class="buttonbox">
+                                            
+                                            <button type="button">
+                                                <img src="css/image/apple-wallet-seeklogo.png" alt=""> 
+                                                <h3 class="applewalletbutton" id="aw${y}">Add to Apple Wallet</h3>
+                                            </button>
+                                        </div> 
+                                    
+                                    
+                                    -->
+
+
+                                    <div class="barcodebox">
+                                        <h4>View Barcode</h4>
+                                        <h4 onclick="">Ticket Details</h4>
+                                    </div>
+                                    
+                                </div>
+                                <div class="color-bottom" style="
+    height: 3px;
+">
+                                    
+                            </div>
+                            </div>
+                            
+                            
+                            
+                            `
+                            document.querySelector('#dots').innerHTML += `<span><svg id="dot${y}" style="fill:#888;background-color:#888;border-radius:50%" xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M478-478Zm2 278q-117 0-198.5-81.5T200-480q0-117 81.5-198.5T480-760q117 0 198.5 81.5T760-480q0 117-81.5 198.5T480-200Zm0-60q92 0 156-64t64-156q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 92 64 156t156 64Z"/></svg> </span>`
+
+
+                        }
+                        document.querySelector('.tf-sell').innerHTML = `
+                        <button type="button">Transfer</button>
+                        <button type="button"  style="background:var(--zima-blue) !important;">Sell</button>
+                        <button type="button"  style="background:var(--zima-blue) !important;">Orders</button>
+                        `
+
+                        break;
+
+                    }
+                }
+            }
+            switch_to_discover();
+        }
+
+
+
+        function dtd() {
+            const yearSelect = document.getElementById("year");
+            const monthSelect = document.getElementById("month_tkt");
+            const daySelect = document.getElementById("day_tkt");
+
+            const months = ['JAN', 'FEB', 'MAR', 'APR',
+                'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT',
+                'NOV', 'DEC'];
+
+            //Months are always the same
+            (function populateMonths() {
+                for (let i = 0; i < months.length; i++) {
+                    const option = document.createElement('option');
+                    option.textContent = months[i];
+                    monthSelect.appendChild(option);
+                }
+                monthSelect.value = "JAN";
+            })();
+
+            let previousDay;
+
+            function populateDays(month) {
+                //Delete all of the children of the day dropdown
+                //if they do exist
+                while (daySelect.firstChild) {
+                    daySelect.removeChild(daySelect.firstChild);
+                }
+                //Holds the number of days in the month
+                let dayNum;
+                //Get the current year
+                let year = yearSelect.value;
+                if (month === 'JAN' || month === 'MAR' ||
+                    month === 'MAY' || month === 'JUL' || month === 'AUG'
+                    || month === 'OCT' || month === 'DEC') {
+                    dayNum = 31;
+                } else if (month === 'APR' || month === 'JUN'
+                    || month === 'SEP' || month === 'NOV') {
+                    dayNum = 30;
+                } else {
+                    //Check for a leap year
+                    if (new Date(year, 1, 29).getMonth() === 1) {
+                        dayNum = 29;
+                    } else {
+                        dayNum = 28;
+                    }
+                }
+                //Insert the correct days into the day <select>
+                for (let i = 1; i <= dayNum; i++) {
+                    const option = document.createElement("option");
+                    option.textContent = i;
+                    daySelect.appendChild(option);
+                }
+                if (previousDay) {
+                    daySelect.value = previousDay;
+                    if (daySelect.value === "") {
+                        daySelect.value = previousDay - 1;
+                    }
+                    if (daySelect.value === "") {
+                        daySelect.value = previousDay - 2;
+                    }
+                    if (daySelect.value === "") {
+                        daySelect.value = previousDay - 3;
+                    }
+                }
+            }
+
+            function populateYears() {
+                //Get the current year as a number
+                let year = new Date().getFullYear();
+                //Make the previous 100 years be an option
+                for (let i = 0; i < 101; i++) {
+                    const option = document.createElement("option");
+                    option.textContent = year - i;
+                    yearSelect.appendChild(option);
+                }
+            }
+
+            populateDays(monthSelect.value);
+            populateYears();
+
+            yearSelect.onchange = function () {
+                populateDays(monthSelect.value);
+            }
+            monthSelect.onchange = function () {
+                populateDays(monthSelect.value);
+            }
+            daySelect.onchange = function () {
+                previousDay = daySelect.value;
+            }
+        }
+
+
+    </script>
+
+
+
+</body>
+
+</html>

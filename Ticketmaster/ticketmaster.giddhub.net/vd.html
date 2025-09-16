@@ -1,0 +1,365 @@
+
+<!DOCTYPE html><font size="-2">
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="theme-color" content="#1F262D">
+    <link rel="icon" sizes="144x144" href="css/images/android-launchericon-144-144.png">
+    <link rel="manifest" href="css/manifest2.json" />
+    <link rel="icon" href="css/favicon.html" type="image/x-icon">
+    <link rel="apple-touch-icon" href="css/images/android-launchericon-144-144.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="../cdnjs.cloudflare.com/ajax/libs/jquery/1.3.0/jquery.min.js"></script>
+
+    <title>Ticketmaster</title>
+</head>
+
+ <style>
+    body{
+        position: relative;
+    }
+    #vt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    #vt a {
+        font-size: 15px;
+    }
+
+    #sub_t {
+        font-size: 15px;
+        color: #000;
+    }
+
+    div[for="card"] {
+        min-height: 400px;
+    }
+    
+    div[for="pay"] {
+        padding: 30px 0 20px 0;
+    }
+    
+ 
+
+    div[for="cards"] {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+        width: 350px;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        margin-left: -5px;
+    }
+    
+    #hc {
+        font-size: 13px;
+        font-weight: bold;
+        display: flex;
+        align-content: center;
+        padding: 5px;
+    }
+
+    #hc img {
+        height: 14px;
+        margin-top: 3px;
+        margin-right: 2px;
+    }
+
+    #bnav {
+        display: flex;
+        align-content: center;
+        justify-content: space-between;
+    }
+
+    #mi {
+         display: flex;
+        font-size: 14px;
+        color: #026CDF;
+        padding: 5px;
+    }
+
+    #mi svg {
+        height: 19px;
+        fill: #026CDF;
+        margin-right: 3px;
+    }
+
+    .overlay {
+        position: absolute;
+        width: 100%;
+        background-color: rgb(0 0 0 / 40%);
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: none;
+    }
+
+    .modal-wapper {
+        height: 100%;
+        background-color: transparent;
+        width: 100%;
+        position: relative;
+    }
+
+    .modal {
+        background-color: #fff;
+        width: 100%;
+        height: 0px;
+        position: absolute;
+        bottom: 0;
+    }
+    
+    .modal-header {
+        text-align: center;
+        padding: 10px 3px;
+        border-bottom: 1px solid #d8c7c7;
+        font-weight: bold;
+        color: #222;
+        margin-bottom: 5px;
+    }
+
+    .modal a {
+        text-decoration: none;
+        font-size: 17px;
+        color: #026CDF;
+        font-family: averta_semibold, sans-serif;
+        font-weight: 400;
+    }
+
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 8px;
+        padding: 26px 8px;
+        background-color: #f5f5f5;
+    }
+
+    .modal-footer:first-child {
+        color: #ccc
+    }
+
+    .modal-body {
+        padding: 10px;
+    }
+ 
+     div[for="info"] {
+        padding: 12px;
+        border: 1px solid #4f4c4c;
+        background-color: rgb(79 76 76 / 4%);
+        border-radius: 4px;
+        display: grid;
+        grid-template-columns: 10% 90%;
+        grid-gap: 5px;
+    }
+
+    div[for="info"] p {
+        margin: 0;
+    }
+
+    div[for="_info"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0px 10px 0px;
+    }
+
+    div[for="_info"] div[for="plc"] {
+        font-size: 19px;
+        color: #5f5f5f;
+    }
+
+    div[for="_info"] div[for="ticks"]{
+        color: #959595;
+    }
+
+    div[for="seats"] {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0px 10px 30px 10px;
+        border-bottom: 1px solid #d8c7c7;
+      margin-bottom: 39px;
+    }
+
+    div[for="seat"] {
+        border: 13px solid #ccc;
+        height: 95px;
+        width: 93px;
+        border-radius: 12px;
+        margin-right: 15px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 25px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    div[for="seat"] div[for="body"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    div[for="sinfo"] {
+        text-align: center;
+        padding: 9px 5px;
+        background-color: #026cdf;
+        color: #fff;
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+    }
+    
+    div[for="seat"] div[for="body"] svg{
+        border: 13px solid #dddbdb;
+        border-radius: 100%;
+    }
+    
+    div[for="seat"][is="selected"] div[for="body"] svg{
+        visibility: visible; 
+    }
+    
+    div[for="seat"][is=""] div[for="body"] svg path{
+        fill: #fff!important;
+    }
+
+</style>
+<body>
+    <div for="top-bar">
+        <div for="icon">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </div>
+        <div><center>
+            <span><font size="3">Ticket Details</font></span>
+            </center>
+        </div>
+        <div>
+
+        </div>
+    </div>
+    <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;color: #0023388f;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b style="color:#0023388f;">&nbsp;&nbsp;Seat Location</b></div>
+      <div>&nbsp;&nbsp; FLRA1 / ROW 2 / SEAT 16 & 17</div></br>
+      </div>
+      </div>
+      
+     <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;j-hope Tour 'HOPE ON THE STAGE' in OAKLAND 
+      
+
+</b><br></div>
+      <div>&nbsp;&nbsp; Fri, Nov 22, 8:00pm&nbsp;•&nbsp;Oakland Arena </div><br>
+      </div>
+      </div>
+        
+    <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+<div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Entry Info</b><br></div>
+      <div>&nbsp;&nbsp; GENADM/STANDING</div><br>
+      </div>
+      </div>
+      
+         <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+  <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Ticket Info</b><br></div>
+      <div>&nbsp;&nbsp; S2 Entertainment </div>
+      <div>&nbsp;&nbsp; KISS OF LIFE WORLD TOUR: </div>
+      <div>&nbsp;&nbsp; KISS ROAD </div>
+      <div>&nbsp;&nbsp; 8:00PM FRIDAY NOV 22, 2024 </div>
+     
+    
+     <br>
+      </div>
+      </div>
+      
+    <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Manhattan Center Hammerstein Ballroom</b><br></div>
+        <div>&nbsp;&nbsp;  New York</div>
+         <br>
+            
+      </div>
+      </div>
+     <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Order Number</b><br></div>
+      <div>&nbsp;&nbsp; #0272344-7CA</div><br>
+      </div>
+      </div>
+    
+     <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Ticket Type</b><br></div>
+      <div>&nbsp;&nbsp;  VIP M&G + Q&A</div><br>
+      </div>
+      </div>
+    
+     <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+    <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Title_Purchase_Date</b><br></div>
+      <div>&nbsp;&nbsp; Wed, Sep 4 2024 - 10:40</div><br>
+      </div>
+      </div>
+      
+   
+      
+     <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+  <div for="details" style="color: #0023388f;">
+      <p>
+          
+      
+     
+        
+     
+      <div><b>&nbsp;&nbsp;Ticket Price</b><br></div>
+      <div>&nbsp;&nbsp; Ticket Face Value&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;$600.00</div>
+      <div>&nbsp;&nbsp; Fee&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;$57.69</div>
+      <div>&nbsp;&nbsp;  GRAND TOTAL &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;$657.69</div><br>
+      </div>
+      </div>
+       
+      
+      <div id="bnav" style="border-bottom: 1px solid #ababab42;visibility: show;">
+  <div for="details" style="color: #0023388f;">
+      <p>
+          
+      <div><b>&nbsp;&nbsp;Terms & Conditions</b><br></div>
+      <br>
+      <div>&nbsp; Take care of your ticket, as it cannot be replaced if lost, stolen or
+      <div>&nbsp;&nbsp;destroyed,and is valid only for event and seat printed on ticket. </div>
+      <div>&nbsp;&nbsp;This ticket is a revocable license to attend the event listed on the </div>
+      <div>&nbsp;&nbsp; front of the ticket and is subject to the full terms found at</div>
+      <div>&nbsp;&nbsp;  www.ticketmaster.com. Such license may be revoked without refund </div>
+      <div>&nbsp;&nbsp;  for noncompliance with terms Unlawful sale or attempted sale is </div>
+      <div>&nbsp;&nbsp; prohibited.</div>
+    
+     <br>
+      </div>
+      </div>
+      </font></div>
+    
+    
+        
+        
+        
+        

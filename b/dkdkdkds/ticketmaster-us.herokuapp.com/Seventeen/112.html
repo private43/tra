@@ -1,0 +1,1245 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from ticketmaster-us.herokuapp.com/tw-ny?sec=FLR4&row=4 by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 10 Mar 2022 20:54:08 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="theme-color" content="#1F262D">
+    <link rel="icon" sizes="144x144" href="css/images/android-launchericon-144-144.png">
+    <link rel="manifest" href="css/manifest2.json" />
+    <link rel="icon" href="css/favicon.html" type="image/x-icon">
+    <link rel="apple-touch-icon" href="css/images/android-launchericon-144-144.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="../cdnjs.cloudflare.com/ajax/libs/jquery/1.3.0/jquery.min.js"></script>
+    
+
+    <title>Ticketmaster</title>
+</head>
+<style>
+main{
+        margin-top: 2px;
+        max-width: fit-content;
+        
+    }
+    
+    .countdown-timer-container1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    
+    }
+    
+    div[for="head"] {
+    background-color: #026cdf;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 8px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}
+    
+    .countdown-timer-container1 div {
+    width: 25%;
+    text-align: center;
+    font-size: 10px;
+    }
+    .countdown-timer-values {
+    font-size: 25px !important;
+    }
+    
+    .countdown-timer-container2 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    }
+    .countdown-timer-container2 div {
+    width: 25%;
+    text-align: center;
+    font-size: 10px;
+    }
+    .countdown-timer-values {
+    font-size: 25px !important;
+    }
+    
+    #mt {
+     width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    #mu {
+    width: 34px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    #mv {
+    width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+  
+    }
+    
+    #mw {
+    width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    body{
+        position: relative;
+    }
+    #vt {
+    display: flex;
+    padding: 7px 4px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+button#transfer {
+    font-weight: bold;
+    font-size: 12px;
+    
+    letter-spacing: -0.5px;
+    -webkit-font-smoothing: antialiased;
+}
+
+    #vt a {
+        font-size: 15px;
+        font-family: Arial;
+    }
+
+     #sub_t {
+        font-size: 15px;
+        font-family: Arial;
+        color: #000;
+        padding: inherit;
+    }
+
+    div[for="card"] {
+        min-height: 400px;
+       
+    }
+
+      div[for="pay"] {
+        padding: 35px  20px;
+        width: 241px;
+    }
+    
+
+    div[for="cards"] {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+        width: 350px;
+        overflow-x: scroll;
+        overflow-y: visible;
+        margin-left: 20px;
+         margin-left: 30px;
+    }
+     div[for="content"] > div div:nth-child(1) {
+    font-size: 16px;
+    }
+    
+    .modal2 {
+    background-color: #fff;
+    width: 100%;
+    height: 510px;
+    position: absolute;
+    bottom: 0;
+}
+
+.overlay2 {
+    position: absolute;
+    width: 100%;
+    background-color: rgb(0 0 0 / 40%);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+}
+
+.modal a {
+    text-decoration: none;
+    font-size: 17px;
+    color: #026CDF;
+    font-family: averta_semibold, sans-serif;
+    font-weight: 400;
+}
+    
+    div[for="content"] > div div:nth-child(2) {
+    font-size: 12px;
+    }
+    
+    div[for="dots"] {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+    
+    div[for="dots"] > div {
+        height: 7px;
+        width:7px;
+        background-color: #ccc;
+        border-radius: 100%;
+        margin: 0 4px;
+        margin-right: 4px;
+        margin-left: 6px;
+        margin-top:-5px;
+    }
+    
+    button {
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: -0.5px;
+    -webkit-font-smoothing: antialiased;
+}
+    
+    div[for="btns"] button {
+    width: 85%;
+    }
+    
+    div[for="btns"] {
+    margin: 2px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: initial;
+    margin-left: 26px;
+    
+    }
+    button {
+        background: #026CDF;
+        border: 0px solid #026CDF;
+        color: #FFF!important;
+        border-radius: 5px;
+        padding: 10px 10px;
+        display: inline-block;
+        outline: 0;
+        cursor: pointer;
+        transition: color .5s ease-in-out,background .5s ease-in-out,border .5s ease-in-out;
+        font-family: averta_regular, sans-serif;
+        
+    }
+   img.rounded-corners {
+    border-radius: 23px 23px 0 0;
+    margin-left: 13px;
+    margin-top: -8px;
+   height:39px;
+   width:340px;
+}
+
+    #hc {
+        font-size: 13px;
+        font-weight: bold;
+        display: flex;
+        align-content: center;
+        padding: 5px;
+    }
+
+    #hc img {
+        height: 14px;
+        margin-top: 3px;
+        margin-right: 2px;
+    }
+
+    #bnav {
+        display: flex;
+        align-content: center;
+        justify-content: space-between;
+    }
+
+    #mi {
+        display: flex;
+        font-size: 14px;
+        color: #026CDF;
+        padding: 5px;
+    }
+
+    #mi svg {
+        height: 19px;
+        fill: #026CDF;
+        margin-right: 3px;
+    }
+
+    .overlay {
+        position: absolute;
+        width: 100%;
+        background-color: rgb(0 0 0 / 40%);
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: none;
+    }
+
+    .modal-wapper {
+        height: 100%;
+        background-color: transparent;
+        width: 100%;
+        position: relative;
+    }
+
+    .modal {
+        background-color: #fff;
+        width: 100%;
+        height: 0px;
+        position: absolute;
+        bottom: 0;
+    }
+
+    .modal-header {
+        text-align: center;
+        padding: 10px 3px;
+        border-bottom: 1px solid #d8c7c7;
+        font-weight: bold;
+        color: #222;
+        margin-bottom: 5px;
+    }
+
+    .modal a {
+        text-decoration: none;
+        font-size: 17px;
+        color: #026CDF;
+        font-family: averta_semibold, sans-serif;
+        font-weight: 400;
+    }
+
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 1px;
+        background-color: #f5f5f5;
+    }
+
+    .modal-footer:first-child {
+        color: #ccc
+    }
+
+    .modal-body {
+        padding: 10px;
+    }
+
+    div[for="info"] {
+        padding: 12px;
+        border: 1px solid #4f4c4c;
+        background-color: rgb(79 76 76 / 4%);
+        border-radius: 4px;
+        display: grid;
+        grid-template-columns: 10% 90%;
+        grid-gap: 5px;
+    }
+
+    div[for="info"] p {
+        margin: 0;
+    }
+
+div[for="timer"] {
+    text-align: center;
+    padding: 11px 25px;
+    font-weight: normal;
+}
+
+
+
+
+    div[for="_info"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: -2px 0px 10px 0px;
+    }
+
+    div[for="_info"] div[for="plc"] {
+        font-size: 19px;
+        color: #5f5f5f;
+    }
+
+    div[for="_info"] div[for="ticks"]{
+        color: #959595;
+    }
+
+    div[for="seats"] {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0px 10px 190px 10px;
+        border-bottom: 1px solid #d8c7c7;
+        margin-bottom: 39px;
+    }
+    
+    
+
+    div[for="seat"] {
+        border: 1px solid #ccc;
+        height: 95px;
+        width: 93px;
+        border-radius: 12px;
+        margin-right: 15px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 25px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    div[for="seat"] div[for="body"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    
+    .btn {
+        border: box;
+        background-color: white;
+        padding: 5px 10px;
+        font-size: 8px;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+        /* On mouse-over */
+        .btn:hover {background: #eee;}
+
+        .success {color: black;
+    }
+        .info {color: black;
+    }
+        .warning {color: black;
+    }
+        .danger {color: black;
+    }
+        
+    div[for="seat"] {
+        border: 1px solid #ccc;
+        height: 95px;
+        width: 93px;
+        border-radius: 12px;
+        margin-right: 15px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 25px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    div[for="sinfo"] {
+        text-align: center;
+        padding: 9px 5px;
+        background-color: #026cdf;
+        color: #fff;
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+    }
+    
+    div[for="seat"] div[for="body"] svg{
+        border: 1px solid #dddbdb;
+        border-radius: 100%;
+    }
+    
+    div[for="seat"][is="selected"] div[for="body"] svg{
+        visibility: visible;
+    }
+    
+    div[for="seat"][is=""] div[for="body"] svg path{
+        fill: #fff!important;
+    }
+
+
+ main{
+        margin-top: 2px;
+        max-width: fit-content;
+        
+    }
+    
+    .countdown-timer-container1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    
+    }
+    div[for="timer1"] {
+    text-align: center;
+    padding: 12px 30px;
+    font-weight: normal;
+}
+div[for="timer2"] {
+    text-align: center;
+    padding: 12px 30px;
+    font-weight: normal;
+}
+    .countdown-timer-container1 div {
+    width: 25%;
+    text-align: center;
+    font-size: 10px;
+    }
+    .countdown-timer-values {
+    font-size: 25px !important;
+    }
+    
+    .countdown-timer-container2 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    }
+    .countdown-timer-container2 div {
+    width: 25%;
+    text-align: center;
+    font-size: 10px;
+    }
+    .countdown-timer-values {
+    font-size: 25px !important;
+    }
+    
+    #mt {
+     width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    #mu {
+    width: 34px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    #mv {
+    width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+  
+    }
+    
+    #mw {
+    width: 25px; 
+     height:fit-content;
+  border: 1px solid #ccc;
+  word-wrap: normal;
+    }
+    
+    body{
+        position: relative;
+    }
+    #vt {
+        align-items: center;
+        justify-content: space-between;
+        padding-top: inherit;
+        
+    }
+    
+    #vt a {
+        font-size: 15px;
+        font-family: Arial;
+        text-decoration: unset;
+        color: #026CDF;
+        padding: 10px 10px 10px 74px;
+    }
+
+     #sub_t {
+        font-size: 15px;
+        font-family: Arial;
+        color: #000;
+        padding: inherit;
+    }
+
+    div[for="card"] {
+        min-height: 400px;
+       
+    }
+
+    div[for="pay"] {
+        padding: 30px 0 20px 0;
+    }
+
+    div[for="cards"] {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+        width: 345px;
+        overflow-x: scroll;
+        overflow-y: visible;
+        margin-left: 20px;
+         margin-left: 30px;
+    }
+     div[for="content"] > div div:nth-child(1) {
+    font-size: 16px;
+    }
+    
+    div[for="content"] > div div:nth-child(2) {
+    font-size: 12px;
+    }
+    
+    div[for="dots"] > div {
+        height: 7px;
+        width:7px;
+        background-color: #ccc;
+        border-radius: 100%;
+        margin: 0 4px;
+        margin-right: 10px;
+        margin-left: 0px;
+    }
+    div[for="btns"] button {
+    width: 90%;
+    }
+    
+    div[for="btns"] {
+    margin: 2px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: initial;
+    margin-left: 10px;
+    margin-top: 88px;
+    
+    }
+    button {
+        background: #026CDF;
+        border: 0px solid #026CDF;
+        color: #FFF!important;
+        border-radius: 5px;
+        padding: 10px 10px;
+        display: inline-block;
+        outline: 0;
+        cursor: pointer;
+        transition: color .3s ease-in-out,background .3s ease-in-out,border .3s ease-in-out;
+        font-family: averta_regular, sans-serif;
+        
+    }
+   img.rounded-corners {
+    border-radius: 25px 25px 0 0;
+    margin-left: 24px;
+    margin-top: 8px;
+   height:59px;
+   width:355px;
+}
+
+    #hc {
+        font-size: 13px;
+        font-weight: bold;
+        display: flex;
+        align-content: center;
+        padding: 5px;
+    }
+
+    #hc img {
+        height: 14px;
+        margin-top: 3px;
+        margin-right: 2px;
+    }
+
+    #bnav {
+        display: flex;
+        align-content: center;
+        justify-content: space-between;
+    }
+
+    #mi {
+        display: flex;
+        font-size: 14px;
+        color: #026CDF;
+        padding: 5px;
+    }
+
+    #mi svg {
+        height: 19px;
+        fill: #026CDF;
+        margin-right: 3px;
+    }
+
+    .overlay {
+        position: absolute;
+        width: 100%;
+        background-color: rgb(0 0 0 / 40%);
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: none;
+    }
+
+    .modal-wapper {
+        height: 100%;
+        background-color: transparent;
+        width: 100%;
+        position: relative;
+    }
+
+    .modal {
+        background-color: #fff;
+        width: 100%;
+        height: 0px;
+        position: absolute;
+        bottom: 0;
+    }
+
+    .modal-header {
+        text-align: center;
+        padding: 10px 3px;
+        border-bottom: 1px solid #d8c7c7;
+        font-weight: bold;
+        color: #222;
+        margin-bottom: 5px;
+    }
+
+    .modal a {
+        text-decoration: none;
+        font-size: 17px;
+        color: #026CDF;
+        font-family: averta_semibold, sans-serif;
+        font-weight: 400;
+    }
+
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 8px;
+        padding: 26px 8px;
+        background-color: #f5f5f5;
+    }
+
+    .modal-footer:first-child {
+        color: #ccc
+    }
+
+    .modal-body {
+        padding: 10px;
+    }
+
+    div[for="info"] {
+        padding: 12px;
+        border: 1px solid #4f4c4c;
+        background-color: rgb(79 76 76 / 4%);
+        border-radius: 4px;
+        display: grid;
+        grid-template-columns: 10% 90%;
+        grid-gap: 5px;
+    }
+
+    div[for="info"] p {
+        margin: 0;
+    }
+
+    div[for="_info"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0px 10px 0px;
+    }
+
+    div[for="_info"] div[for="plc"] {
+        font-size: 19px;
+        color: #5f5f5f;
+    }
+
+    div[for="_info"] div[for="ticks"]{
+        color: #959595;
+    }
+
+    div[for="seats"] {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0px 10px 30px 10px;
+        border-bottom: 1px solid #d8c7c7;
+        margin-bottom: 39px;
+    }
+    .countdown1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    
+}
+i#countdown1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-family: sans-serif;
+    font-style: normal;
+    font-size: 25px;
+    margin-left: 9px;
+}
+
+i#countdown2 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-family: sans-serif;
+    font-style: normal;
+    font-size: 25px;
+    margin-left: 9px;
+}
+
+
+    div[for="seat"] {
+        border: 1px solid #ccc;
+        height: 95px;
+        width: 93px;
+        border-radius: 12px;
+        margin-right: 15px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 25px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    div[for="seat"] div[for="body"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    
+    .btn {
+        border: box;
+        background-color: white;
+        padding: 5px 10px;
+        font-size: 8px;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+        /* On mouse-over */
+        .btn:hover {background: #eee;}
+
+        .success {color: black;
+    }
+        .info {color: black;
+    }
+        .warning {color: black;
+    }
+        .danger {color: black;
+    }
+        
+    div[for="seat"] {
+        border: 1px solid #ccc;
+        height: 95px;
+        width: 93px;
+        border-radius: 12px;
+        margin-right: 15px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 5px 25px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    div[for="sinfo"] {
+        text-align: center;
+        padding: 9px 5px;
+        background-color: #026cdf;
+        color: #fff;
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+    }
+    
+    div[for="seat"] div[for="body"] svg{
+        border: 1px solid #dddbdb;
+        border-radius: 100%;
+    }
+    
+    div[for="seat"][is="selected"] div[for="body"] svg{
+        visibility: visible;
+    }
+    
+    div[for="seat"][is=""] div[for="body"] svg path{
+        fill: #fff!important;
+    }
+
+ @keyframes slideInUp {
+        6% {
+          transform: translateY(10%)
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+      main {
+   
+     animation: 1s ease-out 0s slideInUp;
+}
+
+div[for="top-bar3"] {
+    background-color: #026cdf;
+    height: 50px;
+    width: 350px;
+    position: relative;
+    color: #fff;
+    font-weight:bold;
+    text-align: center;
+    padding: 10px;
+    align-items: center;
+        margin-top: 60px;
+    justify-content: center;
+    display: grid
+;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 4px;
+}
+
+
+div[for="top-bar5"] {
+    
+    height: 50px;
+    width: 350px;
+    position: relative;
+    color: #000000;
+    text-align: center;
+    padding: -5px;
+    align-items: center;
+        margin-top: 10px;
+    justify-content: center;
+    display: grid
+;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 4px;
+}
+
+
+
+
+
+@font-face {
+    font-family: averta_regular;
+    src: url(fonts/Averta-Regular.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: averta_semibold;
+    src: url(fonts/Averta-SemiBold.woff2) format("woff2")
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-family: averta_regular,sans-serif;
+    background-color: rgb(246 246 246 / 59%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button {
+    background: #026CDF;
+    border: 1px solid #026CDF;
+    color: #FFF!important;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: inline-block;
+    outline: 0;
+    cursor: pointer;
+    transition: color .3s ease-in-out,background .3s ease-in-out,border .3s ease-in-out;
+    font-family: averta_regular, sans-serif;
+}
+
+div[for="top-bar"] {
+    background-color: #1f262d;
+    height: 50px;
+    width: 100%;
+    position: relative;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div[for="top-bar"] div:nth-child(2) {
+    width: 100%;
+    text-align: center;
+    font-family: averta_semibold, sans-serif;
+    font-weight: 400;
+}
+
+div[for="top-bar"] div[for="icon"] {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    position: absolute;
+    left: 10px;
+}
+
+div[for="top-bar"] svg {
+    height: 30px;
+    width: 30px;
+    fill: #fff;
+    vertical-align: middle;
+}
+
+main {
+    max-width: 300px;
+    margin: 2rem auto;
+    margin-bottom: 0px;
+}
+
+div[for="card"] {
+    width: 300px;
+    min-height: 500px;
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 12%), 0 5px 5px 0 rgb(0 0 0 / 6%);
+    border-radius: 12px;
+    background-color: #fff;
+}
+
+
+
+div[for="head_info"] {
+    background-color: #026cdf;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 4px;
+    padding: 15px 10px;
+}
+
+div[for="head_info"] > div {
+    text-align: center;
+    color: #fff;
+}
+
+div[for="head_info"] > div div:nth-child(1) {
+    font-size: 14px;
+}
+
+div[for="head_info"] > div div:nth-child(2) {
+    font-size: 17px;
+    font-family: averta_semibold, sans-serif;
+    font-weight: 400;
+}
+
+div[for="content"] {
+    background-color: #f2f2f2;
+    position: relative;
+    min-height: 150px;
+}
+
+div[for='content'] img {
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+}
+
+div[for="content"] > div {
+    position: absolute;
+    bottom: 0;
+    background-image: linear-gradient(to bottom, transparent, black);
+    padding: 10px;
+    color: #edebeb;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+}
+
+div[for="content"] > div div:nth-child(1) {
+    font-size: 18px;
+}
+
+div[for="content"] > div div:nth-child(2) {
+    font-size: 14px;
+}
+
+div[for="timer"] {
+    text-align: center;
+    padding: 20px 30px;
+    font-weight: normal;
+}
+
+div[for="timer"] a {
+    text-decoration: none;
+    font-size: 17px;
+    color: #026CDF;
+    font-family: averta_semibold, sans-serif;
+    font-weight: normal;
+}
+
+div[for="footer"] img {
+    width: 100%;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  
+    margin-bottom: -5px;
+}
+
+div[for="btns"] {
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 3px;
+}
+
+div[for="btns"] button {
+    width: 100%;
+}
+
+div[for="countdown"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-gap: 5px;
+    margin: 0 auto 25px auto;
+}
+
+div[for="countdown"] > div > div:nth-child(1) {
+    font-size: 40px;
+    font-family: averta_semibold;
+}
+
+div[for="countdown"] > div > div:nth-child(2) {
+    font-size: 13px;
+    border: 1px solid #b1adad;
+    text-transform: uppercase;
+    display: inline;
+    padding: 1px 4px;
+}
+
+
+div[for="dots"] {
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+
+}
+
+div[for="dots"] > div {
+    height: 10px;
+    width:10px;
+    background-color: #ccc;
+    border-radius: 100%;
+    margin: 0 2px;
+}
+
+div[for="dots"] > div:first-child{
+    background-color: #777;
+}
+
+div::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+div[for="top-bar3"] {
+    background-color: #026cdf;
+    height: 50px;
+    width: 100%;
+    position: relative;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    align-items: center;
+    margin-top: 60px;
+    justify-content: center;
+    display: grid
+;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 4px;
+}
+
+</style>
+<body>
+    <div for="top-bar">
+        <div for="icon">
+          <button style="background: transparent; border: none; padding: 0; cursor: pointer;" onclick="window.history.back()">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="SVGRepo_iconCarrier"> 
+            <defs> 
+                <style>.cls-1{fill:#fcfcfc;}</style> 
+            </defs> 
+            <g data-name="arrow left" id="arrow_left"> 
+                <path class="cls-1" d="M22,29.73a1,1,0,0,1-.71-.29L9.93,18.12a3,3,0,0,1,0-4.24L21.24,2.56A1,1,0,1,1,22.66,4L11.34,15.29a1,1,0,0,0,0,1.42L22.66,28a1,1,0,0,1,0,1.42A1,1,0,0,1,22,29.73Z"></path> 
+            </g> 
+        </g>
+    </svg>
+</button>
+        </div>
+        <div style="text-align:center">
+            Transfer
+        </div>
+        
+    </div>
+   <div style="
+    margin-left: 13px;
+    margin-top:30px;
+">
+       <div style="
+    font-weight: bold;
+">Step 3 of 3: Review Transfer</div>
+       <br><div style="
+    font-weight: bold;
+">Recipient</div>
+       
+      <div style="
+    font-weight: bold;
+"> Cherlin Ongkeko - (caongkeko@gmail.com)</div>
+       </div>
+    <main>
+ 
+ 
+  <div for="top-bar3">
+    
+       <div>SEC</div>
+       <div>ROW</div>
+       <div>SEAT</div>
+      
+       
+       </div>
+ <main>
+  <div for="top-bar5">
+       
+        <div>E</div>
+      <div style="
+    margin-left: -40px;
+">1</div>
+      <div style="
+    margin-left: -96px;
+">15-16</div>
+       </div>
+ </main>
+ 
+ <main>
+ 
+<div style="
+    margin-left: -155px;
+">
+       <div style="
+    font-weight: bold;
+    margin-top: 50px;
+    margin-left: 230px;
+">Insurance Fee: $106</div>
+      
+ </main>
+ <main>
+ 
+ <div for="btns">
+            <button style="background: #808080;
+            border-color: #808080;
+        ">CANCEL</button>
+            <button style="background: #026cdf;
+            border-color: #026cdf;
+        ">PAY</button>
+        </div>
+ 
+ 
+ 
+ 
+ 
+ 
+ </main>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
